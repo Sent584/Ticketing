@@ -411,7 +411,7 @@ export default function TicketCreation() {
                   ) : (
                     <div className="text-center py-8 text-muted-foreground">
                       <Sparkles className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                      <p className="text-sm">Enter your description and click "Analyze Content" to see the AI classification.</p>
+                      <p className="text-sm">Enter your description and click &quot;Analyze Content&quot; to see the AI classification.</p>
                     </div>
                   )}
                 </CardContent>
