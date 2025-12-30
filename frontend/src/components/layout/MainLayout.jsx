@@ -17,7 +17,10 @@ import {
   Ticket,
   Users,
   BarChart3,
-  FileText
+  FileText,
+  ShieldCheck,
+  UserCircle,
+  Check
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -28,6 +31,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuLabel,
 } from '../ui/dropdown-menu';
 import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';
