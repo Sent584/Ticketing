@@ -10,9 +10,10 @@ const INITIAL_TICKETS = [
     description: 'Getting 403 error when trying to access the leave management module. This started happening after the recent update.',
     type: 'Issue',
     category: 'Technical',
+    department: 'Maintenance',
     status: 'New',
     priority: 'High',
-    assignedRole: 'DISHA Support Executive',
+    assignedRole: 'DISHA Support Center',
     requester: {
       name: 'Dr. Rajesh Kumar',
       department: 'Computer Science',
@@ -35,7 +36,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to DISHA Support Executive based on AI classification'
+        details: 'Assigned to DISHA Support Center based on DISHA AI classification'
       }
     ]
   },
@@ -45,9 +46,10 @@ const INITIAL_TICKETS = [
     description: 'Need clarification on the new medical reimbursement policy and the documents required for claim submission.',
     type: 'Query',
     category: 'Functional',
+    department: 'Finance',
     status: 'In Progress',
     priority: 'Medium',
-    assignedRole: 'HR Support Executive',
+    assignedRole: 'IITH Support Service Center',
     requester: {
       name: 'Prof. Anita Sharma',
       department: 'Electrical Engineering',
@@ -78,7 +80,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to HR Support Executive based on AI classification'
+        details: 'Assigned to IITH Support Service Center based on DISHA AI classification'
       },
       {
         id: '3',
@@ -95,9 +97,10 @@ const INITIAL_TICKETS = [
     description: 'Single Sign-On is failing on mobile browsers. Works fine on desktop. Tested on Chrome and Safari on iOS.',
     type: 'Issue',
     category: 'Technical',
+    department: 'Maintenance',
     status: 'Hold',
     priority: 'High',
-    assignedRole: 'DISHA Support Executive',
+    assignedRole: 'DISHA Support Center',
     requester: {
       name: 'Amit Patel',
       department: 'Administration',
@@ -135,7 +138,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to DISHA Support Executive based on AI classification'
+        details: 'Assigned to DISHA Support Center based on DISHA AI classification'
       },
       {
         id: '3',
@@ -159,9 +162,10 @@ const INITIAL_TICKETS = [
     description: 'Need to understand the new LTA block policy and eligibility criteria for the current financial year.',
     type: 'Query',
     category: 'Functional',
+    department: 'Finance',
     status: 'Resolved',
     priority: 'Low',
-    assignedRole: 'HR Support Executive',
+    assignedRole: 'IITH Support Service Center',
     requester: {
       name: 'Dr. Meera Nair',
       department: 'Chemistry',
@@ -199,7 +203,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to HR Support Executive based on AI classification'
+        details: 'Assigned to IITH Support Service Center based on DISHA AI classification'
       },
       {
         id: '3',
@@ -223,9 +227,10 @@ const INITIAL_TICKETS = [
     description: 'Reports module is timing out when generating monthly attendance reports. Error: Connection timeout after 30 seconds.',
     type: 'Issue',
     category: 'Technical',
+    department: 'Maintenance',
     status: 'In Progress',
     priority: 'Critical',
-    assignedRole: 'DISHA Support Executive',
+    assignedRole: 'DISHA Support Center',
     requester: {
       name: 'Sanjay Reddy',
       department: 'HR Department',
@@ -256,7 +261,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to DISHA Support Executive based on AI classification'
+        details: 'Assigned to DISHA Support Center based on DISHA AI classification'
       },
       {
         id: '3',
@@ -280,9 +285,10 @@ const INITIAL_TICKETS = [
     description: 'System generated duplicate employee ID for new joining. Employee ID: EMP2024-0456 assigned to two different employees.',
     type: 'Issue',
     category: 'Functional',
+    department: 'Student Services',
     status: 'Closed',
     priority: 'High',
-    assignedRole: 'HR Support Executive',
+    assignedRole: 'IITH Support Service Center',
     requester: {
       name: 'Kavitha Menon',
       department: 'HR Department',
@@ -320,7 +326,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 96 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to HR Support Executive based on AI classification'
+        details: 'Assigned to IITH Support Service Center based on DISHA AI classification'
       },
       {
         id: '3',
@@ -351,9 +357,10 @@ const INITIAL_TICKETS = [
     description: 'My VPN connection keeps dropping every 10-15 minutes. This is affecting my ability to work remotely. I have tried reconnecting multiple times but the issue persists.',
     type: 'Issue',
     category: 'Technical',
+    department: 'Maintenance',
     status: 'In Progress',
     priority: 'High',
-    assignedRole: 'DISHA Support Executive',
+    assignedRole: 'DISHA Support Center',
     requester: {
       name: 'Rahul Singh',
       department: 'IT Support',
@@ -391,7 +398,7 @@ const INITIAL_TICKETS = [
         action: 'Auto-Assigned',
         user: 'System',
         timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
-        details: 'Assigned to DISHA Support Executive based on AI classification'
+        details: 'Assigned to DISHA Support Center based on DISHA AI classification'
       },
       {
         id: '3',
