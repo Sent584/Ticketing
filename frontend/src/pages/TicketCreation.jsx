@@ -1,18 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
+  ArrowRight,
   Upload,
   Loader2,
   CheckCircle2,
   Sparkles,
   AlertCircle,
   HelpCircle,
-  ArrowRight,
   FileText,
   Trash2,
-  Clock
+  Clock,
+  ChevronRight
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Textarea } from '../components/ui/textarea';
@@ -48,18 +49,26 @@ const classificationRules = [
   { keywords: ['leave', 'salary', 'reimbursement', 'hr', 'lta', 'medical', 'attendance', 'employee', 'joining', 'onboarding'], type: 'Query', category: 'Functional' },
 ];
 
+const WIZARD_STEPS = [
+  { id: 1, title: 'Describe', description: 'Tell us about your issue' },
+  { id: 2, title: 'Review', description: 'Verify AI classification' },
+  { id: 3, title: 'Complete', description: 'Ticket submitted' },
+];
+
 export default function TicketCreation() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { createTicket, currentUser, getMyTickets } = useTickets();
   
   const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'create');
+  const [wizardStep, setWizardStep] = useState(1);
   const [description, setDescription] = useState('');
   const [title, setTitle] = useState('');
   const [files, setFiles] = useState([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [classification, setClassification] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [createdTicket, setCreatedTicket] = useState(null);
 
   const myTickets = getMyTickets();
 
@@ -108,6 +117,7 @@ export default function TicketCreation() {
     }
     
     setIsAnalyzing(false);
+    setWizardStep(2);
     toast.success('Analysis complete!');
   };
 
@@ -135,9 +145,10 @@ export default function TicketCreation() {
       attachments: files.map(f => f.name)
     });
     
+    setCreatedTicket(ticket);
     setIsSubmitting(false);
+    setWizardStep(3);
     toast.success('Ticket created successfully!');
-    navigate(`/ticket/${ticket.id}`);
   };
 
   const handleFileUpload = (e) => {
@@ -150,10 +161,12 @@ export default function TicketCreation() {
   };
 
   const resetForm = () => {
+    setWizardStep(1);
     setDescription('');
     setTitle('');
     setFiles([]);
     setClassification(null);
+    setCreatedTicket(null);
   };
 
   const formatDate = (dateString) => {
@@ -168,7 +181,7 @@ export default function TicketCreation() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6">
       {/* Page Header */}
       <div className="flex items-center gap-4">
         <Button 
@@ -190,169 +203,244 @@ export default function TicketCreation() {
       </div>
 
       {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
+      <Tabs value={activeTab} onValueChange={(val) => {
+        setActiveTab(val);
+        if (val === 'create') resetForm();
+      }}>
         <TabsList className="w-full justify-start border-b border-border rounded-none h-auto p-0 bg-transparent">
           <TabsTrigger 
             value="create" 
-            className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-3"
+            className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary data-[state=active]:bg-transparent px-4 py-3"
           >
             Create Ticket
           </TabsTrigger>
           <TabsTrigger 
             value="history" 
-            className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-3"
+            className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary data-[state=active]:bg-transparent px-4 py-3"
           >
             My Tickets ({myTickets.length})
           </TabsTrigger>
         </TabsList>
 
-        {/* Create Ticket Tab */}
+        {/* Create Ticket Tab - Wizard Based */}
         <TabsContent value="create" className="mt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Main Form */}
-            <div className="lg:col-span-2 space-y-6">
-              <Card className="border-0 shadow-card">
-                <CardHeader>
-                  <CardTitle className="text-lg font-display">Describe Your Request</CardTitle>
-                  <CardDescription>
-                    Provide details about your issue or query. Our AI will automatically classify it.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Title (optional)</Label>
-                    <Input
-                      id="title"
-                      placeholder="Brief summary of your issue..."
-                      value={title}
-                      onChange={(e) => setTitle(e.target.value)}
-                      className="h-11"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="description">Description *</Label>
-                    <Textarea
-                      id="description"
-                      placeholder="Describe your issue or question in detail...&#10;&#10;Include:&#10;• What you were trying to do&#10;• What happened instead&#10;• Any error messages you saw"
-                      value={description}
-                      onChange={(e) => {
-                        setDescription(e.target.value);
-                        if (classification) setClassification(null);
-                      }}
-                      className="min-h-[200px] resize-none"
-                    />
-                  </div>
-
-                  {/* File Upload */}
-                  <div className="space-y-2">
-                    <Label>Attachments</Label>
-                    <div className="border-2 border-dashed border-border rounded-lg p-6 hover:border-primary/50 transition-colors">
-                      <input
-                        type="file"
-                        multiple
-                        onChange={handleFileUpload}
-                        className="hidden"
-                        id="file-upload"
-                      />
-                      <label 
-                        htmlFor="file-upload"
-                        className="flex flex-col items-center gap-2 cursor-pointer"
-                      >
-                        <Upload className="h-8 w-8 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">
-                          Click to upload screenshots or documents
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          Max 10MB per file
-                        </span>
-                      </label>
-                    </div>
-                    
-                    {files.length > 0 && (
-                      <div className="space-y-2 mt-3">
-                        {files.map((file, index) => (
-                          <div 
-                            key={index}
-                            className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg"
-                          >
-                            <FileText className="h-5 w-5 text-muted-foreground" />
-                            <span className="text-sm flex-1 truncate">{file.name}</span>
-                            <span className="text-xs text-muted-foreground">
-                              {(file.size / 1024).toFixed(1)} KB
-                            </span>
-                            <Button 
-                              variant="ghost" 
-                              size="icon" 
-                              className="h-8 w-8"
-                              onClick={() => removeFile(index)}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex gap-3 pt-4">
-                    <Button
-                      variant="outline"
-                      onClick={resetForm}
-                      disabled={!description && !title && files.length === 0}
-                    >
-                      Reset
-                    </Button>
-                    <Button 
-                      onClick={handleAnalyze}
-                      disabled={!description.trim() || isAnalyzing}
-                      className="gap-2 flex-1"
-                    >
-                      {isAnalyzing ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          Analyzing...
-                        </>
+          {/* Wizard Progress */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between">
+              {WIZARD_STEPS.map((step, index) => (
+                <React.Fragment key={step.id}>
+                  <div className="flex items-center gap-3">
+                    <div className={`
+                      flex items-center justify-center w-10 h-10 rounded-full font-semibold text-sm
+                      transition-all duration-300
+                      ${wizardStep >= step.id 
+                        ? 'bg-secondary text-secondary-foreground' 
+                        : 'bg-muted text-muted-foreground'
+                      }
+                    `}>
+                      {wizardStep > step.id ? (
+                        <CheckCircle2 className="h-5 w-5" />
                       ) : (
-                        <>
-                          <Sparkles className="h-4 w-4" />
-                          Analyze Content
-                        </>
+                        step.id
                       )}
-                    </Button>
+                    </div>
+                    <div className="hidden sm:block">
+                      <p className={`text-sm font-medium ${wizardStep >= step.id ? 'text-foreground' : 'text-muted-foreground'}`}>
+                        {step.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground">{step.description}</p>
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
+                  {index < WIZARD_STEPS.length - 1 && (
+                    <div className={`
+                      flex-1 h-0.5 mx-4 rounded-full
+                      ${wizardStep > step.id ? 'bg-secondary' : 'bg-border'}
+                    `} />
+                  )}
+                </React.Fragment>
+              ))}
             </div>
+          </div>
 
-            {/* Classification Result */}
-            <div className="space-y-6">
-              <Card className={`border-0 shadow-card transition-all ${classification ? 'ring-2 ring-success/50' : ''}`}>
-                <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-primary" />
-                    AI Classification
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {classification ? (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="space-y-4"
-                    >
-                      <div className="flex items-center gap-2 p-3 bg-success-soft rounded-lg">
+          <AnimatePresence mode="wait">
+            {/* Step 1: Describe Issue */}
+            {wizardStep === 1 && (
+              <motion.div
+                key="step1"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Card className="border-0 shadow-card">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-secondary/10">
+                        <Sparkles className="h-5 w-5 text-secondary" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg font-display">Describe Your Issue or Query</CardTitle>
+                        <CardDescription>
+                          Our AI will automatically analyze and classify your request
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-5">
+                    <div className="space-y-2">
+                      <Label htmlFor="title">Title (optional)</Label>
+                      <Input
+                        id="title"
+                        placeholder="Brief summary of your issue..."
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        className="h-11"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="description">Description *</Label>
+                      <Textarea
+                        id="description"
+                        placeholder="Describe your issue or question in detail...&#10;&#10;Include:&#10;• What you were trying to do&#10;• What happened instead&#10;• Any error messages you saw"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        className="min-h-[180px] resize-none"
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Be specific - include error messages, steps to reproduce, or exact questions.
+                      </p>
+                    </div>
+
+                    {/* File Upload */}
+                    <div className="space-y-2">
+                      <Label>Attachments (optional)</Label>
+                      <div className="border-2 border-dashed border-border rounded-lg p-5 hover:border-secondary/50 transition-colors">
+                        <input
+                          type="file"
+                          multiple
+                          onChange={handleFileUpload}
+                          className="hidden"
+                          id="file-upload"
+                        />
+                        <label 
+                          htmlFor="file-upload"
+                          className="flex flex-col items-center gap-2 cursor-pointer"
+                        >
+                          <Upload className="h-8 w-8 text-muted-foreground" />
+                          <span className="text-sm text-muted-foreground">
+                            Click to upload screenshots or documents
+                          </span>
+                          <span className="text-xs text-muted-foreground">
+                            PNG, JPG, PDF up to 10MB
+                          </span>
+                        </label>
+                      </div>
+                      
+                      {files.length > 0 && (
+                        <div className="space-y-2 mt-3">
+                          {files.map((file, index) => (
+                            <div 
+                              key={index}
+                              className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg"
+                            >
+                              <FileText className="h-5 w-5 text-muted-foreground" />
+                              <span className="text-sm flex-1 truncate">{file.name}</span>
+                              <span className="text-xs text-muted-foreground">
+                                {(file.size / 1024).toFixed(1)} KB
+                              </span>
+                              <Button 
+                                variant="ghost" 
+                                size="icon" 
+                                className="h-8 w-8"
+                                onClick={() => removeFile(index)}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Info Box */}
+                    <div className="p-4 bg-secondary-soft/50 rounded-lg border border-secondary/20">
+                      <div className="flex gap-3">
+                        <Sparkles className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
+                        <div className="text-sm">
+                          <p className="font-medium text-foreground mb-1">AI-Powered Classification</p>
+                          <p className="text-muted-foreground">
+                            Once you click &quot;Analyze,&quot; our system will identify whether this is an Issue or Query, 
+                            classify it as Technical or Functional, and route it to the appropriate support team.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end pt-4 border-t border-border">
+                      <Button 
+                        onClick={handleAnalyze}
+                        disabled={!description.trim() || isAnalyzing}
+                        className="gap-2 min-w-[160px]"
+                      >
+                        {isAnalyzing ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Analyzing...
+                          </>
+                        ) : (
+                          <>
+                            Analyze & Continue
+                            <ArrowRight className="h-4 w-4" />
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {/* Step 2: Review Classification */}
+            {wizardStep === 2 && classification && (
+              <motion.div
+                key="step2"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Card className="border-0 shadow-card">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-success/10">
                         <CheckCircle2 className="h-5 w-5 text-success" />
-                        <span className="text-sm font-medium text-success">Analysis Complete</span>
-                        <Badge variant="secondary" className="ml-auto">
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg font-display">Review Classification</CardTitle>
+                        <CardDescription>
+                          Verify the AI analysis before submitting your ticket
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-5">
+                    {/* Classification Result */}
+                    <div className="p-4 bg-success-soft/50 rounded-lg border border-success/20">
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle2 className="h-5 w-5 text-success" />
+                          <span className="font-medium text-foreground">Analysis Complete</span>
+                        </div>
+                        <Badge variant="secondary" className="bg-success/20 text-success">
                           {classification.confidence}% confident
                         </Badge>
                       </div>
 
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                          <span className="text-sm text-muted-foreground">Type</span>
-                          <Badge variant="outline" className="gap-1.5">
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div className="p-3 bg-background rounded-lg">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Type</p>
+                          <Badge variant="outline" className="gap-1.5 text-sm py-1">
                             {classification.type === 'Issue' ? (
                               <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                             ) : (
@@ -361,39 +449,77 @@ export default function TicketCreation() {
                             {classification.type}
                           </Badge>
                         </div>
-
-                        <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                          <span className="text-sm text-muted-foreground">Category</span>
-                          <Badge variant="outline">
+                        <div className="p-3 bg-background rounded-lg">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Category</p>
+                          <Badge variant="outline" className="gap-1.5 text-sm py-1">
                             {classification.category === 'Technical' ? '⚙️' : '🧩'}
                             {classification.category}
                           </Badge>
                         </div>
-
-                        <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                          <span className="text-sm text-muted-foreground">Priority</span>
+                        <div className="p-3 bg-background rounded-lg">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Priority</p>
                           <Badge 
-                            className={classification.priority === 'High' 
-                              ? 'bg-warning text-warning-foreground' 
-                              : 'bg-info text-info-foreground'
-                            }
+                            className={`text-sm py-1 ${
+                              classification.priority === 'High' 
+                                ? 'bg-warning text-warning-foreground' 
+                                : 'bg-info text-info-foreground'
+                            }`}
                           >
                             {classification.priority}
                           </Badge>
                         </div>
-
-                        <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
-                          <span className="text-sm text-muted-foreground">Route To</span>
+                        <div className="p-3 bg-background rounded-lg">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Route To</p>
                           <span className="text-sm font-medium text-secondary">
-                            {classification.assignedRole}
+                            {classification.assignedRole.replace(' Executive', '')}
                           </span>
                         </div>
                       </div>
+                    </div>
 
+                    {/* Ticket Preview */}
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Ticket Preview</h4>
+                      <div className="p-4 bg-muted/30 rounded-lg space-y-3">
+                        <div>
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Title</p>
+                          <p className="text-foreground font-medium">{title || description.slice(0, 60) + '...'}</p>
+                        </div>
+                        <div>
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Description</p>
+                          <p className="text-sm text-muted-foreground line-clamp-3">{description}</p>
+                        </div>
+                        {files.length > 0 && (
+                          <div>
+                            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Attachments</p>
+                            <p className="text-sm text-muted-foreground">{files.length} file(s) attached</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Routing Info */}
+                    <div className="p-4 bg-secondary-soft/50 rounded-lg border border-secondary/20">
+                      <p className="text-sm text-foreground">
+                        <span className="font-medium">📌 Routing:</span> This ticket will be assigned to{' '}
+                        <span className="font-semibold text-secondary">{classification.assignedRole}</span> for resolution.
+                        Expected response time: <span className="font-medium">Within 24 hours</span>
+                      </p>
+                    </div>
+
+                    <div className="flex justify-between pt-4 border-t border-border">
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setWizardStep(1)}
+                        className="gap-2"
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                        Back to Edit
+                      </Button>
                       <Button 
                         onClick={handleSubmit}
                         disabled={isSubmitting}
-                        className="w-full gap-2"
+                        className="gap-2 min-w-[160px]"
                       >
                         {isSubmitting ? (
                           <>
@@ -403,42 +529,76 @@ export default function TicketCreation() {
                         ) : (
                           <>
                             Submit Ticket
-                            <ArrowRight className="h-4 w-4" />
+                            <CheckCircle2 className="h-4 w-4" />
                           </>
                         )}
                       </Button>
-                    </motion.div>
-                  ) : (
-                    <div className="text-center py-8 text-muted-foreground">
-                      <Sparkles className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                      <p className="text-sm">Enter your description and click &quot;Analyze Content&quot; to see the AI classification.</p>
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
 
-              {/* Info Card */}
-                <Card className="bg-secondary-soft/30 border-0">
-                <CardContent className="p-4">
-                  <h4 className="font-medium text-foreground mb-2">How it works</h4>
-                  <ul className="text-sm text-muted-foreground space-y-2">
-                    <li className="flex items-start gap-2">
-                      <span className="text-secondary">1.</span>
-                      Describe your issue or query in detail
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-secondary">2.</span>
-                      Our AI analyzes and classifies your request
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-secondary">3.</span>
-                      Ticket is automatically routed to the right team
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+            {/* Step 3: Success */}
+            {wizardStep === 3 && createdTicket && (
+              <motion.div
+                key="step3"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Card className="border-0 shadow-card">
+                  <CardContent className="p-8">
+                    <div className="text-center max-w-md mx-auto">
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: 'spring', duration: 0.5, delay: 0.1 }}
+                        className="mx-auto w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mb-6"
+                      >
+                        <CheckCircle2 className="h-8 w-8 text-success" />
+                      </motion.div>
+
+                      <h3 className="text-2xl font-display font-bold text-foreground mb-2">
+                        Ticket Created Successfully!
+                      </h3>
+                      <p className="text-muted-foreground mb-8">
+                        Your ticket has been submitted and routed to the appropriate team.
+                      </p>
+
+                      <div className="p-4 bg-muted/30 rounded-lg text-left mb-6 space-y-3">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-muted-foreground">Ticket ID</span>
+                          <Badge variant="secondary" className="font-mono text-secondary">{createdTicket.id}</Badge>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-muted-foreground">Assigned To</span>
+                          <span className="text-sm font-medium">{createdTicket.assignedRole}</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-muted-foreground">Expected Response</span>
+                          <span className="text-sm font-medium">Within 24 hours</span>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-3 justify-center">
+                        <Button variant="outline" onClick={resetForm}>
+                          Create Another
+                        </Button>
+                        <Button 
+                          onClick={() => navigate(`/ticket/${createdTicket.id}`)}
+                          className="gap-2"
+                        >
+                          View Ticket
+                          <ArrowRight className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </TabsContent>
 
         {/* My Tickets Tab */}
@@ -510,7 +670,7 @@ export default function TicketCreation() {
                   <Button 
                     variant="link" 
                     onClick={() => setActiveTab('create')}
-                    className="mt-2"
+                    className="mt-2 text-secondary"
                   >
                     Create your first ticket
                   </Button>
