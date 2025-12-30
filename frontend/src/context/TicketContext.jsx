@@ -404,14 +404,53 @@ const INITIAL_TICKETS = [
   }
 ];
 
-export function TicketProvider({ children }) {
-  const [tickets, setTickets] = useState(INITIAL_TICKETS);
-  const [currentUser] = useState({
+// Available users for demo/testing
+const AVAILABLE_USERS = [
+  {
+    id: 'support-exec',
     name: 'Rahul Singh',
     email: 'rahul@iith.ac.in',
     role: 'DISHA Support Executive',
-    department: 'IT Support'
-  });
+    department: 'IT Support',
+    isSupport: true
+  },
+  {
+    id: 'hr-support',
+    name: 'Priya Verma',
+    email: 'priya@iith.ac.in',
+    role: 'HR Support Executive',
+    department: 'Human Resources',
+    isSupport: true
+  },
+  {
+    id: 'staff-rajesh',
+    name: 'Dr. Rajesh Kumar',
+    email: 'rajesh@iith.ac.in',
+    role: 'Faculty',
+    department: 'Computer Science',
+    isSupport: false
+  },
+  {
+    id: 'staff-anita',
+    name: 'Prof. Anita Sharma',
+    email: 'anita@iith.ac.in',
+    role: 'Faculty',
+    department: 'Electrical Engineering',
+    isSupport: false
+  },
+  {
+    id: 'staff-amit',
+    name: 'Amit Patel',
+    email: 'amit@iith.ac.in',
+    role: 'Administrative Staff',
+    department: 'Administration',
+    isSupport: false
+  }
+];
+
+export function TicketProvider({ children }) {
+  const [tickets, setTickets] = useState(INITIAL_TICKETS);
+  const [currentUser, setCurrentUser] = useState(AVAILABLE_USERS[0]); // Default to support exec
 
   const createTicket = useCallback((ticketData) => {
     const newTicket = {
