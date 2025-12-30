@@ -538,9 +538,26 @@ export default function TicketCreation() {
                           <CheckCircle2 className="h-5 w-5 text-success" />
                           <span className="font-medium text-foreground">Analysis Complete</span>
                         </div>
-                        <Badge variant="secondary" className="bg-success/20 text-success">
-                          {classification.confidence}% confident
-                        </Badge>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Badge variant="secondary" className="bg-success/20 text-success cursor-help gap-1">
+                                <Info className="h-3 w-3" />
+                                {classification.confidence}% confident
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent side="bottom" className="max-w-xs p-3">
+                              <div className="space-y-2 text-xs">
+                                <p className="font-semibold text-foreground">How DISHA AI classified this:</p>
+                                <div className="space-y-1.5">
+                                  <p><span className="text-muted-foreground">Type/Category:</span> {classification.explanation?.typeReason}</p>
+                                  <p><span className="text-muted-foreground">Sentiment:</span> {classification.explanation?.emotionReason}</p>
+                                  <p><span className="text-muted-foreground">Priority:</span> {classification.explanation?.priorityReason}</p>
+                                </div>
+                              </div>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       </div>
 
                       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
