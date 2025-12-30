@@ -627,13 +627,22 @@ export default function TicketCreation() {
                                 {classification.confidence}% confident
                               </Badge>
                             </TooltipTrigger>
-                            <TooltipContent side="bottom" className="max-w-xs p-3">
-                              <div className="space-y-2 text-xs">
-                                <p className="font-semibold text-foreground">How DISHA AI classified this:</p>
-                                <div className="space-y-1.5">
-                                  <p><span className="text-muted-foreground">Type/Category:</span> {classification.explanation?.typeReason}</p>
-                                  <p><span className="text-muted-foreground">Sentiment:</span> {classification.explanation?.emotionReason}</p>
-                                  <p><span className="text-muted-foreground">Priority:</span> {classification.explanation?.priorityReason}</p>
+                            <TooltipContent side="bottom" className="max-w-xs p-4 bg-popover border border-border shadow-lg">
+                              <div className="space-y-3">
+                                <p className="font-semibold text-popover-foreground text-sm">How DISHA AI classified this:</p>
+                                <div className="space-y-2.5 text-sm">
+                                  <div className="flex flex-col gap-0.5">
+                                    <span className="text-muted-foreground text-xs font-medium">Type/Category</span>
+                                    <span className="text-popover-foreground">{classification.explanation?.typeReason}</span>
+                                  </div>
+                                  <div className="flex flex-col gap-0.5">
+                                    <span className="text-muted-foreground text-xs font-medium">Sentiment</span>
+                                    <span className="text-popover-foreground">{classification.explanation?.emotionReason}</span>
+                                  </div>
+                                  <div className="flex flex-col gap-0.5">
+                                    <span className="text-muted-foreground text-xs font-medium">Priority</span>
+                                    <span className="text-popover-foreground">{classification.explanation?.priorityReason}</span>
+                                  </div>
                                 </div>
                               </div>
                             </TooltipContent>
