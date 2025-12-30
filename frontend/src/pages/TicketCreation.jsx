@@ -50,9 +50,9 @@ const statusConfig = {
 };
 
 const classificationRules = [
-  { keywords: ['error', 'bug', 'crash', 'fail', 'broken', 'not working', '403', '404', '500', 'timeout', 'login', 'sso', 'password'], type: 'Issue', category: 'Technical' },
+  { keywords: ['error', 'bug', 'crash', 'fail', 'broken', 'not working', '403', '404', '500', 'timeout', 'login', 'sso', 'password', 'not able', 'unable', 'cannot', 'can\'t', 'missing', 'disappeared', 'gone', 'not showing', 'not visible', 'not loading', 'blank', 'empty'], type: 'Issue', category: 'Technical' },
   { keywords: ['how to', 'how do', 'what is', 'can i', 'is it possible', 'clarification', 'process', 'policy', 'procedure'], type: 'Query', category: 'Functional' },
-  { keywords: ['database', 'server', 'api', 'code', 'deployment', 'performance', 'integration', 'security', 'network', 'software', 'system', 'application', 'portal', 'website', 'module'], type: 'Issue', category: 'Technical' },
+  { keywords: ['database', 'server', 'api', 'code', 'deployment', 'performance', 'integration', 'security', 'network', 'software', 'system', 'application', 'portal', 'website', 'module', 'button', 'link', 'menu', 'option', 'page', 'screen', 'form', 'field', 'submit', 'click', 'access', 'load', 'display', 'open', 'download', 'upload', 'save'], type: 'Issue', category: 'Technical' },
   { keywords: ['leave', 'salary', 'reimbursement', 'hr', 'lta', 'medical', 'attendance', 'employee', 'joining', 'onboarding'], type: 'Query', category: 'Functional' },
 ];
 
