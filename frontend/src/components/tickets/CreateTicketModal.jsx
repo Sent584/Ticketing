@@ -386,18 +386,28 @@ export default function CreateTicketModal({ open, onOpenChange }) {
                         </Badge>
                       </div>
                       <div className="space-y-1">
+                        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Sentiment</p>
+                        <Badge variant="outline" className={`gap-1.5 text-sm py-1 ${classification.emotion?.color}`}>
+                          <span>{classification.emotion?.emoji}</span>
+                          {classification.emotion?.name}
+                        </Badge>
+                      </div>
+                      <div className="space-y-1">
                         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Priority</p>
                         <Badge 
                           className={`text-sm py-1 ${
-                            classification.priority === 'High' 
-                              ? 'bg-warning text-warning-foreground' 
-                              : 'bg-info text-info-foreground'
+                            classification.priority === 'Critical'
+                              ? 'bg-destructive text-destructive-foreground'
+                              : classification.priority === 'High' 
+                                ? 'bg-warning text-warning-foreground' 
+                                : classification.priority === 'Medium'
+                                  ? 'bg-info text-info-foreground'
+                                  : 'bg-muted text-muted-foreground'
                           }`}
                         >
                           {classification.priority}
                         </Badge>
                       </div>
-                      <div className="space-y-1">
                         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Assigned To</p>
                         <Badge variant="secondary" className="text-sm py-1">
                           {classification.assignedRole}
