@@ -5,52 +5,59 @@
 @tailwind utilities;
 
 :root {
-  /* Primary - Professional Blue */
-  --primary: 217 91% 52%;
+  /* Primary - IITH Dark Navy Blue */
+  --primary: 220 48% 22%;
   --primary-foreground: 0 0% 100%;
-  --primary-soft: 217 91% 95%;
-  --primary-hover: 217 91% 45%;
+  --primary-soft: 220 48% 95%;
+  --primary-hover: 220 48% 18%;
   
-  /* Secondary - Soft Gray */
-  --secondary: 220 14% 96%;
-  --secondary-foreground: 220 13% 18%;
+  /* Secondary - Purple Accent (IITH style) */
+  --secondary: 255 100% 78%;
+  --secondary-foreground: 220 48% 15%;
+  --secondary-soft: 255 100% 96%;
   
   /* Background & Surface */
   --background: 0 0% 100%;
-  --foreground: 220 13% 18%;
-  --surface: 220 20% 98%;
+  --foreground: 220 13% 14%;
+  --surface: 200 10% 97%;
   --surface-elevated: 0 0% 100%;
   
   /* Card */
   --card: 0 0% 100%;
-  --card-foreground: 220 13% 18%;
+  --card-foreground: 220 13% 14%;
   
   /* Popover */
   --popover: 0 0% 100%;
-  --popover-foreground: 220 13% 18%;
+  --popover-foreground: 220 13% 14%;
   
   /* Muted */
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
+  --muted: 200 10% 97%;
+  --muted-foreground: 210 6% 49%;
   
-  /* Accent */
-  --accent: 217 91% 52%;
-  --accent-foreground: 0 0% 100%;
-  --accent-soft: 217 91% 97%;
+  /* Accent - Purple (from IITH reference) */
+  --accent: 255 100% 78%;
+  --accent-foreground: 220 48% 15%;
+  --accent-soft: 255 100% 96%;
   
   /* Borders */
   --border: 220 13% 91%;
   --input: 220 13% 91%;
-  --ring: 217 91% 52%;
+  --ring: 220 48% 22%;
+  
+  /* Sidebar - Dark Navy */
+  --sidebar: 220 48% 22%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-muted: 220 30% 35%;
+  --sidebar-accent: 255 100% 78%;
   
   /* Status Colors */
-  --success: 142 72% 42%;
+  --success: 134 59% 47%;
   --success-foreground: 0 0% 100%;
-  --success-soft: 142 72% 95%;
+  --success-soft: 134 59% 95%;
   
-  --warning: 38 92% 50%;
-  --warning-foreground: 0 0% 100%;
-  --warning-soft: 38 92% 95%;
+  --warning: 41 90% 57%;
+  --warning-foreground: 220 48% 15%;
+  --warning-soft: 41 90% 95%;
   
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
@@ -61,19 +68,19 @@
   --info-soft: 199 89% 95%;
   
   /* Kanban Column Colors */
-  --kanban-new: 217 91% 97%;
+  --kanban-new: 220 48% 96%;
   --kanban-progress: 199 89% 95%;
-  --kanban-hold: 38 92% 95%;
-  --kanban-resolved: 142 72% 95%;
+  --kanban-hold: 41 90% 95%;
+  --kanban-resolved: 134 59% 95%;
   --kanban-closed: 220 14% 94%;
   --kanban-invalid: 0 72% 96%;
   
   /* Status Badge Colors */
-  --status-new: 217 91% 52%;
+  --status-new: 220 48% 40%;
   --status-progress: 199 89% 48%;
-  --status-hold: 38 92% 50%;
-  --status-resolved: 142 72% 42%;
-  --status-closed: 220 9% 46%;
+  --status-hold: 41 90% 50%;
+  --status-resolved: 134 59% 47%;
+  --status-closed: 210 6% 49%;
   --status-invalid: 0 72% 51%;
   
   /* Shadows */
@@ -99,21 +106,22 @@
   --radius-full: 9999px;
   
   /* Chart colors */
-  --chart-1: 217 91% 52%;
-  --chart-2: 142 72% 42%;
-  --chart-3: 38 92% 50%;
+  --chart-1: 220 48% 40%;
+  --chart-2: 134 59% 47%;
+  --chart-3: 41 90% 57%;
   --chart-4: 199 89% 48%;
-  --chart-5: 270 70% 55%;
+  --chart-5: 255 100% 78%;
 }
 
 .dark {
-  --primary: 217 91% 60%;
-  --primary-foreground: 0 0% 100%;
-  --primary-soft: 217 40% 20%;
-  --primary-hover: 217 91% 65%;
+  --primary: 220 48% 70%;
+  --primary-foreground: 220 48% 10%;
+  --primary-soft: 220 40% 20%;
+  --primary-hover: 220 48% 75%;
   
-  --secondary: 220 14% 14%;
-  --secondary-foreground: 220 13% 95%;
+  --secondary: 255 100% 78%;
+  --secondary-foreground: 220 48% 10%;
+  --secondary-soft: 255 40% 20%;
   
   --background: 220 16% 8%;
   --foreground: 220 13% 95%;
@@ -129,19 +137,24 @@
   --muted: 220 14% 18%;
   --muted-foreground: 220 9% 60%;
   
-  --accent: 217 91% 60%;
-  --accent-foreground: 0 0% 100%;
-  --accent-soft: 217 40% 15%;
+  --accent: 255 100% 78%;
+  --accent-foreground: 220 48% 10%;
+  --accent-soft: 255 40% 15%;
   
   --border: 220 14% 18%;
   --input: 220 14% 18%;
-  --ring: 217 91% 60%;
+  --ring: 220 48% 70%;
   
-  --success: 142 72% 50%;
-  --success-soft: 142 40% 15%;
+  --sidebar: 220 48% 12%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-muted: 220 30% 25%;
+  --sidebar-accent: 255 100% 78%;
   
-  --warning: 38 92% 55%;
-  --warning-soft: 38 40% 15%;
+  --success: 134 59% 50%;
+  --success-soft: 134 40% 15%;
+  
+  --warning: 41 90% 55%;
+  --warning-soft: 41 40% 15%;
   
   --destructive: 0 72% 58%;
   --destructive-soft: 0 40% 15%;
@@ -149,17 +162,17 @@
   --info: 199 89% 55%;
   --info-soft: 199 40% 15%;
   
-  --kanban-new: 217 40% 15%;
+  --kanban-new: 220 40% 15%;
   --kanban-progress: 199 40% 15%;
-  --kanban-hold: 38 40% 15%;
-  --kanban-resolved: 142 40% 15%;
+  --kanban-hold: 41 40% 15%;
+  --kanban-resolved: 134 40% 15%;
   --kanban-closed: 220 14% 14%;
   --kanban-invalid: 0 40% 15%;
   
-  --status-new: 217 91% 60%;
+  --status-new: 220 48% 60%;
   --status-progress: 199 89% 55%;
-  --status-hold: 38 92% 55%;
-  --status-resolved: 142 72% 50%;
+  --status-hold: 41 90% 55%;
+  --status-resolved: 134 59% 50%;
   --status-closed: 220 9% 60%;
   --status-invalid: 0 72% 58%;
   
