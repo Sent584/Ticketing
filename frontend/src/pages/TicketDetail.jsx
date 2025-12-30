@@ -304,7 +304,7 @@ export default function TicketDetail() {
                             className="relative pl-10"
                           >
                             {/* Timeline dot */}
-                            <div className="absolute left-2.5 top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-background" />
+                            <div className="absolute left-2.5 top-1 w-3 h-3 rounded-full bg-secondary ring-4 ring-background" />
                             
                             <div className="bg-muted/30 rounded-lg p-3">
                               <div className="flex items-start justify-between gap-2 mb-1">
