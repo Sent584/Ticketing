@@ -244,9 +244,13 @@ export default function TicketCreation() {
     let finalPriorityIndex = Math.min(basePriorityIndex + detectedEmotion.priorityBoost, 3);
     
     // Routing: Technical → DISHA Support Center, Non-Technical → IITH Support Service Center
-    const supportCenter = bestMatch.category === 'Technical' 
-      ? 'DISHA Support Center' 
-      : 'IITH Support Service Center';
+    // If department cannot be determined (General), route to DISHA Support Center
+    let supportCenter;
+    if (bestMatch.category === 'Technical' || detectedDepartment.department === 'General') {
+      supportCenter = 'DISHA Support Center';
+    } else {
+      supportCenter = 'IITH Support Service Center';
+    }
     
     // Build explanation
     const explanation = {
