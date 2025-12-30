@@ -368,9 +368,9 @@ export default function TicketCreation() {
                       <div className="flex gap-3">
                         <Sparkles className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
                         <div className="text-sm">
-                          <p className="font-medium text-foreground mb-1">AI-Powered Classification</p>
+                          <p className="font-medium text-foreground mb-1">DISHA AI Classification</p>
                           <p className="text-muted-foreground">
-                            Once you click &quot;Analyze,&quot; our system will identify whether this is an Issue or Query, 
+                            Once you click &quot;Analyze,&quot; DISHA AI will identify whether this is an Issue or Query, 
                             classify it as Technical or Functional, and route it to the appropriate support team.
                           </p>
                         </div>
