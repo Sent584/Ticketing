@@ -192,11 +192,6 @@ export default function TicketDetail() {
             <Badge variant="outline" className="gap-1">
               {ticket.category === 'Technical' ? '⚙️' : '🧩'} {ticket.category}
             </Badge>
-            {ticket.department && (
-              <Badge variant="outline" className="gap-1 text-secondary border-secondary/50">
-                🏛️ {ticket.department}
-              </Badge>
-            )}
             <Badge className={priorityColors[ticket.priority]}>
               {ticket.priority}
             </Badge>
