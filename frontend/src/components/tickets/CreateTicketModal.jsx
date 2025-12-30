@@ -313,7 +313,7 @@ export default function CreateTicketModal({ open, onOpenChange }) {
               <DialogHeader className="pb-4">
                 <DialogTitle className="text-xl font-display">Review Classification</DialogTitle>
                 <DialogDescription>
-                  Our AI has analyzed your request. Review the classification before submitting.
+                  DISHA AI has analyzed your request. Review the classification before submitting.
                 </DialogDescription>
               </DialogHeader>
 
