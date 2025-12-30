@@ -632,7 +632,6 @@ export default function TicketCreation() {
                                 <p className="font-semibold text-foreground">How DISHA AI classified this:</p>
                                 <div className="space-y-1.5">
                                   <p><span className="text-muted-foreground">Type/Category:</span> {classification.explanation?.typeReason}</p>
-                                  <p><span className="text-muted-foreground">Department:</span> {classification.explanation?.departmentReason}</p>
                                   <p><span className="text-muted-foreground">Sentiment:</span> {classification.explanation?.emotionReason}</p>
                                   <p><span className="text-muted-foreground">Priority:</span> {classification.explanation?.priorityReason}</p>
                                 </div>
