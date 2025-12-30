@@ -13,7 +13,8 @@ import {
   FileText,
   Trash2,
   Clock,
-  ChevronRight
+  ChevronRight,
+  Info
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Textarea } from '../components/ui/textarea';
@@ -30,6 +31,12 @@ import {
   TableHeader,
   TableRow,
 } from '../components/ui/table';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '../components/ui/tooltip';
 import { toast } from 'sonner';
 import { useTickets } from '../context/TicketContext';
 
