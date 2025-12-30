@@ -99,7 +99,7 @@ export default function Dashboard() {
             Welcome back, {currentUser.name.split(' ')[0]}
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Here's what's happening with your tickets today.
+            Here&apos;s what&apos;s happening with your tickets today.
           </p>
         </div>
         <Button 

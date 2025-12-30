@@ -85,7 +85,7 @@ export default function TicketDetail() {
       <div className="flex flex-col items-center justify-center min-h-[50vh] text-center">
         <FileText className="h-16 w-16 text-muted-foreground/30 mb-4" />
         <h2 className="text-xl font-semibold text-foreground mb-2">Ticket Not Found</h2>
-        <p className="text-muted-foreground mb-4">The ticket you're looking for doesn't exist.</p>
+        <p className="text-muted-foreground mb-4">The ticket you&apos;re looking for doesn&apos;t exist.</p>
         <Button onClick={() => navigate('/')}>Go to Dashboard</Button>
       </div>
     );
