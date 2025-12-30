@@ -168,15 +168,15 @@ export default function Dashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <Link to="/kanban?role=DISHA Support Executive">
+          <Link to="/kanban?role=DISHA Support Center">
             <Card className="group cursor-pointer hover:shadow-elevation-2 transition-all">
               <CardContent className="p-6 flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-secondary-soft">
                   <TrendingUp className="h-6 w-6 text-secondary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground">Technical Board</h3>
-                  <p className="text-sm text-muted-foreground">DISHA Support tickets</p>
+                  <h3 className="font-semibold text-foreground">DISHA Board</h3>
+                  <p className="text-sm text-muted-foreground">Technical support tickets</p>
                 </div>
                 <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground group-hover:text-secondary group-hover:translate-x-1 transition-all" />
               </CardContent>
@@ -189,15 +189,15 @@ export default function Dashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <Link to="/kanban?role=HR Support Executive">
+          <Link to="/kanban?role=IITH Support Service Center">
             <Card className="group cursor-pointer hover:shadow-elevation-2 transition-all">
               <CardContent className="p-6 flex items-center gap-4">
                 <div className="p-3 rounded-xl bg-success-soft">
                   <Users className="h-6 w-6 text-success" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground">HR Board</h3>
-                  <p className="text-sm text-muted-foreground">HR Support tickets</p>
+                  <h3 className="font-semibold text-foreground">IITH Board</h3>
+                  <p className="text-sm text-muted-foreground">Service center tickets</p>
                 </div>
                 <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground group-hover:text-success group-hover:translate-x-1 transition-all" />
               </CardContent>
