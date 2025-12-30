@@ -161,22 +161,72 @@ export default function MainLayout({ children }) {
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuItem>
-                  <User className="mr-2 h-4 w-4" />
-                  Profile
-                </DropdownMenuItem>
+              <DropdownMenuContent align="end" className="w-64">
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex items-center gap-2 mb-1">
+                    {currentUser.isSupport ? (
+                      <ShieldCheck className="h-4 w-4 text-secondary" />
+                    ) : (
+                      <UserCircle className="h-4 w-4 text-muted-foreground" />
+                    )}
+                    <span className="font-medium">{currentUser.name}</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">{currentUser.role}</p>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel className="text-xs text-muted-foreground font-normal">
+                  Switch User (Demo)
+                </DropdownMenuLabel>
+                {availableUsers?.map((user) => (
+                  <DropdownMenuItem 
+                    key={user.id}
+                    onClick={() => switchUser(user.id)}
+                    className="flex items-center justify-between"
+                  >
+                    <div className="flex items-center gap-2">
+                      {user.isSupport ? (
+                        <ShieldCheck className="h-4 w-4 text-secondary" />
+                      ) : (
+                        <UserCircle className="h-4 w-4 text-muted-foreground" />
+                      )}
+                      <div>
+                        <p className="text-sm">{user.name}</p>
+                        <p className="text-xs text-muted-foreground">{user.role}</p>
+                      </div>
+                    </div>
+                    {currentUser.id === user.id && (
+                      <Check className="h-4 w-4 text-secondary" />
+                    )}
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <Settings className="mr-2 h-4 w-4" />
                   Settings
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
                 <DropdownMenuItem className="text-destructive focus:text-destructive">
                   <LogOut className="mr-2 h-4 w-4" />
                   Sign out
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+          </div>
+          {/* Role Badge */}
+          <div className="px-4 pb-3">
+            <Badge 
+              variant="outline" 
+              className={`w-full justify-center py-1 text-xs ${
+                currentUser.isSupport 
+                  ? 'border-secondary/50 text-secondary bg-secondary/10' 
+                  : 'border-muted-foreground/30 text-muted-foreground bg-muted/30'
+              }`}
+            >
+              {currentUser.isSupport ? (
+                <><ShieldCheck className="h-3 w-3 mr-1" /> Support Executive</>
+              ) : (
+                <><UserCircle className="h-3 w-3 mr-1" /> Staff Member</>
+              )}
+            </Badge>
           </div>
         </div>
       </aside>
