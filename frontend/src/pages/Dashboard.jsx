@@ -251,7 +251,7 @@ export default function Dashboard() {
                         className="cursor-pointer hover:bg-muted/50 transition-colors"
                         onClick={() => navigate(`/ticket/${ticket.id}`)}
                       >
-                        <TableCell className="font-mono text-sm font-medium text-primary">
+                        <TableCell className="font-mono text-sm font-medium text-secondary">
                           {ticket.id}
                         </TableCell>
                         <TableCell>
