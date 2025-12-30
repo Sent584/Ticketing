@@ -52,8 +52,60 @@ const statusConfig = {
 const classificationRules = [
   { keywords: ['error', 'bug', 'crash', 'fail', 'broken', 'not working', '403', '404', '500', 'timeout', 'login', 'sso', 'password'], type: 'Issue', category: 'Technical' },
   { keywords: ['how to', 'how do', 'what is', 'can i', 'is it possible', 'clarification', 'process', 'policy', 'procedure'], type: 'Query', category: 'Functional' },
-  { keywords: ['database', 'server', 'api', 'code', 'deployment', 'performance', 'integration', 'security', 'network'], type: 'Issue', category: 'Technical' },
+  { keywords: ['database', 'server', 'api', 'code', 'deployment', 'performance', 'integration', 'security', 'network', 'software', 'system', 'application', 'portal', 'website', 'module'], type: 'Issue', category: 'Technical' },
   { keywords: ['leave', 'salary', 'reimbursement', 'hr', 'lta', 'medical', 'attendance', 'employee', 'joining', 'onboarding'], type: 'Query', category: 'Functional' },
+];
+
+// Department/Function classification rules for IITH
+const departmentRules = [
+  { 
+    department: 'Academics', 
+    keywords: ['course', 'class', 'lecture', 'professor', 'faculty', 'syllabus', 'assignment', 'grade', 'marks', 'cgpa', 'semester', 'degree', 'phd', 'thesis', 'research', 'curriculum', 'credits', 'prerequisite', 'elective', 'core', 'minor', 'major', 'project', 'presentation', 'viva', 'advisor', 'guide']
+  },
+  { 
+    department: 'Hostel', 
+    keywords: ['hostel', 'room', 'accommodation', 'warden', 'roommate', 'dorm', 'dormitory', 'block', 'wing', 'floor', 'allotment', 'room change', 'mattress', 'bedding', 'cupboard', 'visitor']
+  },
+  { 
+    department: 'Mess', 
+    keywords: ['food', 'canteen', 'mess', 'meal', 'breakfast', 'lunch', 'dinner', 'catering', 'menu', 'tiffin', 'snacks', 'tea', 'coffee', 'dining', 'caterer', 'quality', 'hygiene']
+  },
+  { 
+    department: 'Guesthouse', 
+    keywords: ['guest', 'guesthouse', 'guest house', 'visitor accommodation', 'booking', 'stay', 'parent', 'visitor room', 'tariff']
+  },
+  { 
+    department: 'Examination', 
+    keywords: ['exam', 'test', 'paper', 'result', 'hall ticket', 'seating', 'schedule', 'evaluation', 'answer sheet', 'revaluation', 'supplementary', 'backlog', 'quiz', 'midterm', 'endterm', 'viva']
+  },
+  { 
+    department: 'Finance', 
+    keywords: ['budget', 'grant', 'fund', 'reimbursement', 'travel', 'advance', 'expenditure', 'account', 'claim', 'bill', 'invoice', 'settlement', 'contingency', 'project fund']
+  },
+  { 
+    department: 'Fees', 
+    keywords: ['fee', 'payment', 'scholarship', 'tuition', 'dues', 'receipt', 'fee structure', 'installment', 'penalty', 'late fee', 'fee waiver', 'refund']
+  },
+  { 
+    department: 'Student Services', 
+    keywords: ['id card', 'certificate', 'bonafide', 'transcript', 'library', 'verification', 'no dues', 'migration', 'character certificate', 'degree certificate', 'provisional', 'convocation', 'alumni']
+  },
+  { 
+    department: 'Sports', 
+    keywords: ['gym', 'sports', 'fitness', 'ground', 'court', 'tournament', 'match', 'cricket', 'football', 'badminton', 'tennis', 'basketball', 'volleyball', 'swimming', 'athletics', 'yoga', 'equipment']
+  },
+  { 
+    department: 'Hospital', 
+    keywords: ['medical', 'health', 'doctor', 'clinic', 'hospital', 'ambulance', 'medicine', 'sick', 'fever', 'injury', 'treatment', 'prescription', 'pharmacy', 'emergency', 'first aid', 'checkup', 'vaccination']
+  },
+  { 
+    department: 'Maintenance', 
+    keywords: ['repair', 'maintenance', 'electric', 'electrical', 'plumbing', 'ac', 'air conditioning', 'furniture', 'cleaning', 'wifi', 'internet', 'lan', 'water', 'leakage', 'fan', 'light', 'bulb', 'switch', 'socket', 'door', 'window', 'lock', 'key', 'pest', 'carpenter', 'civil']
+  },
+  { 
+    department: 'General', 
+    keywords: [] // Default fallback
+  }
 ];
 
 // Emotional analysis keywords and their priority impact
