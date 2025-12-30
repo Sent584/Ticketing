@@ -13,7 +13,11 @@ import {
   ChevronDown,
   User,
   LogOut,
-  HelpCircle
+  HelpCircle,
+  Ticket,
+  Users,
+  BarChart3,
+  FileText
 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -26,179 +30,305 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import { Badge } from '../ui/badge';
+import { Separator } from '../ui/separator';
+import { ScrollArea } from '../ui/scroll-area';
 import { useTickets } from '../../context/TicketContext';
 
 const navigation = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Create Ticket', href: '/create', icon: PlusCircle },
+  { name: 'Support Tickets', href: '/create', icon: Ticket },
   { name: 'Kanban Board', href: '/kanban', icon: LayoutGrid },
 ];
 
+const secondaryNav = [
+  { name: 'Technical Board', href: '/kanban?role=DISHA Support Executive', icon: BarChart3 },
+  { name: 'HR Board', href: '/kanban?role=HR Support Executive', icon: Users },
+];
+
 export default function MainLayout({ children }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
   const { currentUser, tickets } = useTickets();
   
   const newTicketsCount = tickets.filter(t => t.status === 'New').length;
 
+  const isActive = (href) => {
+    if (href === '/') return location.pathname === '/';
+    return location.pathname.startsWith(href.split('?')[0]) && 
+           (href.includes('?') ? location.search.includes(href.split('?')[1]) : !location.search);
+  };
+
   return (
-    <div className="min-h-screen bg-surface">
-      {/* Header */}
-      <header className="sticky top-0 z-50 glass-strong border-b border-border">
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            {/* Logo and Nav */}
-            <div className="flex items-center gap-8">
-              <Link to="/" className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-                  <span className="text-lg font-bold text-primary-foreground">D</span>
-                </div>
-                <span className="hidden sm:block text-lg font-display font-semibold text-foreground">
-                  DISHA Support
-                </span>
-              </Link>
-              
-              <nav className="hidden md:flex items-center gap-1">
-                {navigation.map((item) => {
-                  const isActive = location.pathname === item.href || 
-                    (item.href !== '/' && location.pathname.startsWith(item.href));
-                  return (
-                    <Link
-                      key={item.name}
-                      to={item.href}
-                      className={`
-                        relative flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg
-                        transition-colors duration-200
-                        ${isActive 
-                          ? 'text-primary bg-primary-soft' 
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                        }
-                      `}
-                    >
-                      <item.icon className="h-4 w-4" />
-                      {item.name}
-                      {item.name === 'Dashboard' && newTicketsCount > 0 && (
-                        <Badge variant="default" className="h-5 px-1.5 text-[10px] font-semibold bg-primary text-primary-foreground">
-                          {newTicketsCount}
-                        </Badge>
-                      )}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-
-            {/* Search and Actions */}
-            <div className="flex items-center gap-3">
-              <div className="hidden lg:flex items-center">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input 
-                    placeholder="Search tickets..." 
-                    className="w-64 pl-9 h-9 bg-muted/50 border-0 focus-visible:bg-background focus-visible:ring-1"
-                  />
-                </div>
-              </div>
-
-              <Button variant="ghost" size="icon" className="relative h-9 w-9">
-                <Bell className="h-4 w-4 text-muted-foreground" />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-destructive" />
-              </Button>
-
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-9 gap-2 pl-2 pr-3">
-                    <Avatar className="h-7 w-7">
-                      <AvatarImage src="" />
-                      <AvatarFallback className="bg-primary text-primary-foreground text-xs font-medium">
-                        {currentUser.name.split(' ').map(n => n[0]).join('')}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="hidden sm:block text-sm font-medium text-foreground">
-                      {currentUser.name.split(' ')[0]}
-                    </span>
-                    <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <div className="px-3 py-2">
-                    <p className="text-sm font-medium text-foreground">{currentUser.name}</p>
-                    <p className="text-xs text-muted-foreground">{currentUser.role}</p>
-                  </div>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <User className="mr-2 h-4 w-4" />
-                    Profile
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Settings className="mr-2 h-4 w-4" />
-                    Settings
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <HelpCircle className="mr-2 h-4 w-4" />
-                    Help & Support
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem className="text-destructive focus:text-destructive">
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Sign out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-
-              {/* Mobile menu button */}
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="md:hidden h-9 w-9"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </Button>
-            </div>
+    <div className="min-h-screen bg-surface flex">
+      {/* Sidebar - Desktop */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-sidebar">
+        {/* Logo */}
+        <div className="flex items-center gap-3 px-6 py-5 border-b border-sidebar-muted/30">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/20">
+            <span className="text-xl font-bold text-secondary">D</span>
+          </div>
+          <div>
+            <span className="text-lg font-display font-bold text-sidebar-foreground">
+              DISHA
+            </span>
+            <p className="text-xs text-sidebar-foreground/60">Support Portal</p>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-border bg-background"
+        {/* Navigation */}
+        <ScrollArea className="flex-1 px-3 py-4">
+          <nav className="space-y-1">
+            {navigation.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`
+                    flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+                    transition-all duration-200
+                    ${active 
+                      ? 'bg-sidebar-foreground/10 text-sidebar-foreground' 
+                      : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-foreground/5'
+                    }
+                  `}
+                >
+                  <item.icon className={`h-5 w-5 ${active ? 'text-secondary' : ''}`} />
+                  {item.name}
+                  {item.name === 'Dashboard' && newTicketsCount > 0 && (
+                    <Badge className="ml-auto h-5 px-1.5 text-[10px] font-semibold bg-secondary text-secondary-foreground">
+                      {newTicketsCount}
+                    </Badge>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <Separator className="my-4 bg-sidebar-muted/30" />
+
+          <p className="px-3 text-xs font-medium text-sidebar-foreground/50 uppercase tracking-wider mb-2">
+            Quick Access
+          </p>
+          <nav className="space-y-1">
+            {secondaryNav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`
+                    flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+                    transition-all duration-200
+                    ${active 
+                      ? 'bg-sidebar-foreground/10 text-sidebar-foreground' 
+                      : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-foreground/5'
+                    }
+                  `}
+                >
+                  <item.icon className={`h-5 w-5 ${active ? 'text-secondary' : ''}`} />
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </ScrollArea>
+
+        {/* User Profile */}
+        <div className="p-4 border-t border-sidebar-muted/30">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-9 w-9 ring-2 ring-secondary/30">
+              <AvatarImage src="" />
+              <AvatarFallback className="bg-secondary text-secondary-foreground text-sm font-medium">
+                {currentUser.name.split(' ').map(n => n[0]).join('')}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-sidebar-foreground truncate">
+                {currentUser.name}
+              </p>
+              <p className="text-xs text-sidebar-foreground/60 truncate">
+                {currentUser.role}
+              </p>
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-8 w-8 text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-foreground/10">
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem>
+                  <User className="mr-2 h-4 w-4" />
+                  Profile
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Settings className="mr-2 h-4 w-4" />
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="text-destructive focus:text-destructive">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="lg:pl-64 flex-1 flex flex-col min-h-screen">
+        {/* Top Header */}
+        <header className="sticky top-0 z-40 glass-strong border-b border-border h-16">
+          <div className="flex items-center justify-between h-full px-4 sm:px-6 lg:px-8">
+            {/* Mobile menu button */}
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="lg:hidden"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
             >
-              <nav className="px-4 py-3 space-y-1">
-                {navigation.map((item) => {
-                  const isActive = location.pathname === item.href;
-                  return (
-                    <Link
-                      key={item.name}
-                      to={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`
-                        flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg
-                        ${isActive 
-                          ? 'text-primary bg-primary-soft' 
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                        }
-                      `}
-                    >
-                      <item.icon className="h-5 w-5" />
-                      {item.name}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </motion.div>
+              <Menu className="h-5 w-5" />
+            </Button>
+
+            {/* Search */}
+            <div className="flex-1 max-w-xl mx-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input 
+                  placeholder="Search tickets..." 
+                  className="w-full pl-9 h-10 bg-muted/50 border-0 focus-visible:bg-background focus-visible:ring-1"
+                />
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="relative h-10 w-10">
+                <Bell className="h-5 w-5 text-muted-foreground" />
+                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-destructive" />
+              </Button>
+
+              {/* Mobile user avatar */}
+              <div className="lg:hidden">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage src="" />
+                  <AvatarFallback className="bg-primary text-primary-foreground text-xs font-medium">
+                    {currentUser.name.split(' ').map(n => n[0]).join('')}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Mobile Sidebar Overlay */}
+        <AnimatePresence>
+          {sidebarOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-50 bg-foreground/20 backdrop-blur-sm lg:hidden"
+                onClick={() => setSidebarOpen(false)}
+              />
+              <motion.aside
+                initial={{ x: -280 }}
+                animate={{ x: 0 }}
+                exit={{ x: -280 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                className="fixed inset-y-0 left-0 z-50 w-64 bg-sidebar lg:hidden"
+              >
+                {/* Close button */}
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="absolute top-4 right-4 text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-foreground/10"
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+
+                {/* Logo */}
+                <div className="flex items-center gap-3 px-6 py-5 border-b border-sidebar-muted/30">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/20">
+                    <span className="text-xl font-bold text-secondary">D</span>
+                  </div>
+                  <div>
+                    <span className="text-lg font-display font-bold text-sidebar-foreground">
+                      DISHA
+                    </span>
+                    <p className="text-xs text-sidebar-foreground/60">Support Portal</p>
+                  </div>
+                </div>
+
+                {/* Navigation */}
+                <ScrollArea className="flex-1 px-3 py-4">
+                  <nav className="space-y-1">
+                    {navigation.map((item) => {
+                      const active = isActive(item.href);
+                      return (
+                        <Link
+                          key={item.name}
+                          to={item.href}
+                          onClick={() => setSidebarOpen(false)}
+                          className={`
+                            flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+                            transition-all duration-200
+                            ${active 
+                              ? 'bg-sidebar-foreground/10 text-sidebar-foreground' 
+                              : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-foreground/5'
+                            }
+                          `}
+                        >
+                          <item.icon className={`h-5 w-5 ${active ? 'text-secondary' : ''}`} />
+                          {item.name}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+
+                  <Separator className="my-4 bg-sidebar-muted/30" />
+
+                  <p className="px-3 text-xs font-medium text-sidebar-foreground/50 uppercase tracking-wider mb-2">
+                    Quick Access
+                  </p>
+                  <nav className="space-y-1">
+                    {secondaryNav.map((item) => {
+                      const active = isActive(item.href);
+                      return (
+                        <Link
+                          key={item.name}
+                          to={item.href}
+                          onClick={() => setSidebarOpen(false)}
+                          className={`
+                            flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+                            transition-all duration-200
+                            ${active 
+                              ? 'bg-sidebar-foreground/10 text-sidebar-foreground' 
+                              : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-foreground/5'
+                            }
+                          `}
+                        >
+                          <item.icon className={`h-5 w-5 ${active ? 'text-secondary' : ''}`} />
+                          {item.name}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+                </ScrollArea>
+              </motion.aside>
+            </>
           )}
         </AnimatePresence>
-      </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6">
-        {children}
-      </main>
+        {/* Main Content */}
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
