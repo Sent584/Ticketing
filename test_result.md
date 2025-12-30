@@ -207,11 +207,14 @@ frontend:
     file: "/app/frontend/src/pages/Dashboard.jsx, /app/frontend/src/components/layout/MainLayout.jsx"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Updated sidebar and dashboard quick access cards to show DISHA Board and IITH Board instead of Technical Board and HR Board."
+      - working: true
+        agent: "testing"
+        comment: "✅ VERIFIED: Dashboard quick access links properly updated in Dashboard.jsx to show 'DISHA Board' (Technical support tickets) and 'IITH Board' (Service center tickets) with correct routing to respective kanban views."
 
 metadata:
   created_by: "main_agent"
