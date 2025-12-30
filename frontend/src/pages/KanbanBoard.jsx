@@ -50,6 +50,7 @@ const COLUMNS = [
   { id: 'Hold', title: 'Hold', icon: Pause, color: 'text-status-hold', bgColor: 'bg-kanban-hold', borderColor: 'border-status-hold' },
   { id: 'Resolved', title: 'Resolved', icon: CheckCircle2, color: 'text-status-resolved', bgColor: 'bg-kanban-resolved', borderColor: 'border-status-resolved' },
   { id: 'Closed', title: 'Closed', icon: CheckCircle2, color: 'text-status-closed', bgColor: 'bg-kanban-closed', borderColor: 'border-status-closed' },
+  { id: 'Cancelled', title: 'Cancelled', icon: Ban, color: 'text-muted-foreground', bgColor: 'bg-muted', borderColor: 'border-muted-foreground' },
   { id: 'Invalid', title: 'Invalid', icon: XCircle, color: 'text-status-invalid', bgColor: 'bg-kanban-invalid', borderColor: 'border-status-invalid' },
 ];
 
