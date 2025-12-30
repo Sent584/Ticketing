@@ -384,7 +384,7 @@ export default function TicketCreation() {
 
                         <div className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
                           <span className="text-sm text-muted-foreground">Route To</span>
-                          <span className="text-sm font-medium text-primary">
+                          <span className="text-sm font-medium text-secondary">
                             {classification.assignedRole}
                           </span>
                         </div>
