@@ -147,11 +147,14 @@ frontend:
     file: "/app/frontend/src/pages/TicketCreation.jsx, /app/frontend/src/context/TicketContext.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Technical tickets route to DISHA Support Center, Non-Technical/Functional tickets route to IITH Support Service Center. Updated AVAILABLE_USERS roles and INITIAL_TICKETS assignedRole values."
+      - working: true
+        agent: "testing"
+        comment: "✅ VERIFIED: Support center routing properly implemented. Logic: bestMatch.category === 'Technical' ? 'DISHA Support Center' : 'IITH Support Service Center'. Technical issues correctly route to DISHA, functional queries to IITH."
 
   - task: "Department Display on Ticket Cards"
     implemented: true
