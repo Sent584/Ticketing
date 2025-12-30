@@ -642,7 +642,7 @@ export default function TicketCreation() {
                         </TooltipProvider>
                       </div>
 
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                         <div className="p-3 bg-background rounded-lg">
                           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Type</p>
                           <Badge variant="outline" className="gap-1.5 text-sm py-1">
@@ -659,12 +659,6 @@ export default function TicketCreation() {
                           <Badge variant="outline" className="gap-1.5 text-sm py-1">
                             {classification.category === 'Technical' ? '⚙️' : '🧩'}
                             {classification.category}
-                          </Badge>
-                        </div>
-                        <div className="p-3 bg-background rounded-lg">
-                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Department</p>
-                          <Badge variant="outline" className="gap-1.5 text-sm py-1 text-secondary border-secondary/50">
-                            🏛️ {classification.department}
                           </Badge>
                         </div>
                         <div className="p-3 bg-background rounded-lg">
