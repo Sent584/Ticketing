@@ -36,6 +36,18 @@ const classificationRules = [
   { keywords: ['leave', 'salary', 'reimbursement', 'hr', 'lta', 'medical', 'attendance', 'employee', 'joining', 'onboarding'], type: 'Query', category: 'Functional' },
 ];
 
+// Emotional analysis keywords
+const emotionRules = [
+  { emotion: 'Distressed', keywords: ['urgent', 'emergency', 'critical', 'asap', 'immediately', 'desperate', 'stuck', 'blocked', 'cannot work', 'deadline', 'help me', 'please help'], emoji: '😰', priorityBoost: 2, color: 'text-destructive' },
+  { emotion: 'Frustrated', keywords: ['frustrated', 'annoying', 'annoyed', 'ridiculous', 'unacceptable', 'waste of time', 'again', 'still not', 'keeps happening', 'multiple times', 'fed up'], emoji: '😤', priorityBoost: 2, color: 'text-warning' },
+  { emotion: 'Angry', keywords: ['angry', 'furious', 'outraged', 'terrible', 'worst', 'unbelievable', 'disgusted', 'horrible', 'pathetic', 'useless'], emoji: '😠', priorityBoost: 2, color: 'text-destructive' },
+  { emotion: 'Worried', keywords: ['worried', 'concerned', 'anxious', 'nervous', 'uncertain', 'unsure', 'afraid', 'scared', 'risk', 'might lose'], emoji: '😟', priorityBoost: 1, color: 'text-warning' },
+  { emotion: 'Confused', keywords: ['confused', 'dont understand', 'unclear', 'lost', 'no idea', 'makes no sense', 'bewildered', 'puzzled'], emoji: '😕', priorityBoost: 0, color: 'text-info' },
+  { emotion: 'Neutral', keywords: [], emoji: '😐', priorityBoost: 0, color: 'text-muted-foreground' }
+];
+
+const priorityLevels = ['Low', 'Medium', 'High', 'Critical'];
+
 export default function CreateTicketModal({ open, onOpenChange }) {
   const navigate = useNavigate();
   const { createTicket, currentUser } = useTickets();
