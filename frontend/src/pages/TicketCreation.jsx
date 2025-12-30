@@ -316,6 +316,7 @@ export default function TicketCreation() {
       description,
       type: classification.type,
       category: classification.category,
+      department: classification.department,
       priority: classification.priority,
       assignedRole: classification.assignedRole,
       requester: {
