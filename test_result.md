@@ -162,11 +162,14 @@ frontend:
     file: "/app/frontend/src/components/kanban/TicketCard.jsx, /app/frontend/src/pages/TicketDetail.jsx"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Added department badge display on Kanban ticket cards and ticket detail page header. Shows building emoji with department name."
+      - working: true
+        agent: "testing"
+        comment: "✅ VERIFIED: Department badges properly implemented in TicketCard.jsx showing 🏛️ {ticket.department} and also displayed in TicketDetail.jsx header. Visual indicators working correctly."
 
   - task: "Classification Explanation Tooltip"
     implemented: true
