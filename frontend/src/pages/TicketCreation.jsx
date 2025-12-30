@@ -418,20 +418,20 @@ export default function TicketCreation() {
               </Card>
 
               {/* Info Card */}
-              <Card className="bg-primary-soft/30 border-0">
+                <Card className="bg-secondary-soft/30 border-0">
                 <CardContent className="p-4">
                   <h4 className="font-medium text-foreground mb-2">How it works</h4>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li className="flex items-start gap-2">
-                      <span className="text-primary">1.</span>
+                      <span className="text-secondary">1.</span>
                       Describe your issue or query in detail
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-primary">2.</span>
+                      <span className="text-secondary">2.</span>
                       Our AI analyzes and classifies your request
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-primary">3.</span>
+                      <span className="text-secondary">3.</span>
                       Ticket is automatically routed to the right team
                     </li>
                   </ul>
