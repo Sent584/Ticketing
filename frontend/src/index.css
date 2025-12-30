@@ -280,6 +280,38 @@
   @apply bg-muted-foreground/40;
 }
 
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+/* Cross-browser flexbox fixes */
+.flex-1 {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Touch scrolling for mobile */
+.overflow-x-auto,
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent text selection during drag */
+.select-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Touch action for drag and drop */
+.touch-none {
+  touch-action: none;
+}
+
 /* Drag and drop styles */
 .dragging {
   @apply opacity-80 shadow-elevation-4 scale-105 rotate-1;
