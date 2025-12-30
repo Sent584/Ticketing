@@ -5,7 +5,8 @@ import {
   CheckCircle2,
   XCircle,
   Clock,
-  ArrowRight
+  ArrowRight,
+  Ban
 } from 'lucide-react';
 import {
   Dialog,
@@ -27,6 +28,7 @@ const statusConfig = {
   'Hold': { icon: Pause, color: 'text-status-hold', bgLight: 'bg-kanban-hold', prompt: 'Please provide the reason for putting this ticket on hold and any dependencies.' },
   'Resolved': { icon: CheckCircle2, color: 'text-status-resolved', bgLight: 'bg-kanban-resolved', prompt: 'Please provide a resolution summary for this ticket.' },
   'Closed': { icon: CheckCircle2, color: 'text-status-closed', bgLight: 'bg-kanban-closed', prompt: 'Please confirm the final closure of this ticket.' },
+  'Cancelled': { icon: Ban, color: 'text-muted-foreground', bgLight: 'bg-muted', prompt: 'This ticket was cancelled by the requester.' },
   'Invalid': { icon: XCircle, color: 'text-status-invalid', bgLight: 'bg-kanban-invalid', prompt: 'Please provide justification for marking this ticket as invalid.' },
 };
 
