@@ -381,11 +381,28 @@ export default function CreateTicketModal({ open, onOpenChange }) {
                       <div className="p-2 rounded-full bg-success/20">
                         <CheckCircle2 className="h-5 w-5 text-success" />
                       </div>
-                      <div>
+                      <div className="flex-1">
                         <p className="font-medium text-foreground">Classification Complete</p>
-                        <p className="text-sm text-muted-foreground">
-                          Confidence: {classification.confidence}%
-                        </p>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <p className="text-sm text-muted-foreground cursor-help inline-flex items-center gap-1">
+                                <Info className="h-3 w-3" />
+                                Confidence: {classification.confidence}%
+                              </p>
+                            </TooltipTrigger>
+                            <TooltipContent side="bottom" className="max-w-xs p-3">
+                              <div className="space-y-2 text-xs">
+                                <p className="font-semibold">How DISHA AI classified this:</p>
+                                <div className="space-y-1">
+                                  <p><span className="text-muted-foreground">Type:</span> {classification.explanation?.typeReason}</p>
+                                  <p><span className="text-muted-foreground">Sentiment:</span> {classification.explanation?.emotionReason}</p>
+                                  <p><span className="text-muted-foreground">Priority:</span> {classification.explanation?.priorityReason}</p>
+                                </div>
+                              </div>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       </div>
                     </div>
 
