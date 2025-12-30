@@ -75,7 +75,7 @@ export default function TicketCard({ ticket, onClick, isDragging }) {
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-mono font-medium text-primary">
+                <span className="text-xs font-mono font-medium text-secondary">
                   {ticket.id}
                 </span>
                 <Badge className={`h-5 text-[10px] ${priorityColors[ticket.priority]}`}>
