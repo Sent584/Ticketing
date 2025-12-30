@@ -84,10 +84,10 @@ export default function Dashboard() {
   };
 
   const statsCards = [
-    { label: 'Total Tickets', value: stats.total, icon: Ticket, color: 'text-primary', bgColor: 'bg-primary-soft' },
+    { label: 'Total Tickets', value: stats.total, icon: Ticket, color: 'text-secondary', bgColor: 'bg-secondary-soft' },
     { label: 'New', value: stats.new, icon: AlertCircle, color: 'text-status-new', bgColor: 'bg-kanban-new' },
-    { label: 'In Progress', value: stats.inProgress, icon: Clock, color: 'text-status-progress', bgColor: 'bg-kanban-progress' },
-    { label: 'Resolved', value: stats.resolved, icon: CheckCircle2, color: 'text-status-resolved', bgColor: 'bg-kanban-resolved' },
+    { label: 'In Progress', value: stats.inProgress, icon: Clock, color: 'text-info', bgColor: 'bg-info-soft' },
+    { label: 'Resolved', value: stats.resolved, icon: CheckCircle2, color: 'text-success', bgColor: 'bg-success-soft' },
   ];
 
   return (
