@@ -408,6 +408,7 @@ export default function CreateTicketModal({ open, onOpenChange }) {
                           {classification.priority}
                         </Badge>
                       </div>
+                      <div className="space-y-1 col-span-2">
                         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Assigned To</p>
                         <Badge variant="secondary" className="text-sm py-1">
                           {classification.assignedRole}
