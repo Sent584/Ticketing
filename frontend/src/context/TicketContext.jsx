@@ -481,7 +481,7 @@ export function TicketProvider({ children }) {
           action: 'Auto-Assigned',
           user: 'System',
           timestamp: new Date().toISOString(),
-          details: `Assigned to ${ticketData.assignedRole} based on AI classification`
+          details: `Assigned to ${ticketData.assignedRole} based on DISHA AI classification`
         }
       ]
     };
