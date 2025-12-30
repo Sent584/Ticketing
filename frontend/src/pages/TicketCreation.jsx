@@ -470,7 +470,7 @@ export default function TicketCreation() {
                           className="cursor-pointer hover:bg-muted/50"
                           onClick={() => navigate(`/ticket/${ticket.id}`)}
                         >
-                          <TableCell className="font-mono text-sm font-medium text-primary">
+                          <TableCell className="font-mono text-sm font-medium text-secondary">
                             {ticket.id}
                           </TableCell>
                           <TableCell>
