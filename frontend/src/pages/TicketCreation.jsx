@@ -199,7 +199,8 @@ export default function TicketCreation() {
         emoji: detectedEmotion.emoji,
         color: detectedEmotion.color
       },
-      confidence: Math.min(95, 70 + bestMatch.score * 5 + emotionScore * 3)
+      confidence: Math.min(95, 70 + bestMatch.score * 5 + emotionScore * 3),
+      explanation
     };
   };
 
