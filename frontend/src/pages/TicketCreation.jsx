@@ -124,6 +124,7 @@ export default function TicketCreation() {
     const lowerContent = content.toLowerCase();
     let bestMatch = { type: 'Query', category: 'Functional', score: 0 };
     
+    // Type and Category classification
     for (const rule of classificationRules) {
       const matchCount = rule.keywords.filter(keyword => 
         lowerContent.includes(keyword)
@@ -134,6 +135,29 @@ export default function TicketCreation() {
       }
     }
     
+    // Emotional analysis
+    let detectedEmotion = emotionRules[emotionRules.length - 1]; // Default to Neutral
+    let emotionScore = 0;
+    
+    for (const rule of emotionRules) {
+      if (rule.keywords.length === 0) continue;
+      
+      const matchCount = rule.keywords.filter(keyword => 
+        lowerContent.includes(keyword)
+      ).length;
+      
+      if (matchCount > emotionScore) {
+        emotionScore = matchCount;
+        detectedEmotion = rule;
+      }
+    }
+    
+    // Calculate base priority
+    let basePriorityIndex = bestMatch.type === 'Issue' ? 2 : 1; // High for Issue, Medium for Query
+    
+    // Boost priority based on emotion
+    let finalPriorityIndex = Math.min(basePriorityIndex + detectedEmotion.priorityBoost, 3);
+    
     const assignedRole = bestMatch.category === 'Technical' 
       ? 'DISHA Support Executive' 
       : 'HR Support Executive';
@@ -142,8 +166,13 @@ export default function TicketCreation() {
       type: bestMatch.type,
       category: bestMatch.category,
       assignedRole,
-      priority: bestMatch.type === 'Issue' ? 'High' : 'Medium',
-      confidence: Math.min(95, 70 + bestMatch.score * 5)
+      priority: priorityLevels[finalPriorityIndex],
+      emotion: {
+        name: detectedEmotion.emotion,
+        emoji: detectedEmotion.emoji,
+        color: detectedEmotion.color
+      },
+      confidence: Math.min(95, 70 + bestMatch.score * 5 + emotionScore * 3)
     };
   };
 
