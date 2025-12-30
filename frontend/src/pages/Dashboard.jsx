@@ -145,18 +145,18 @@ export default function Dashboard() {
           transition={{ delay: 0.4 }}
         >
           <Card 
-            className="group cursor-pointer border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary-soft/30 transition-all"
+            className="group cursor-pointer border-2 border-dashed border-border hover:border-secondary/50 hover:bg-secondary-soft/30 transition-all"
             onClick={() => setIsCreateModalOpen(true)}
           >
             <CardContent className="p-6 flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                <Zap className="h-6 w-6 text-primary" />
+              <div className="p-3 rounded-xl bg-secondary/10 group-hover:bg-secondary/20 transition-colors">
+                <Zap className="h-6 w-6 text-secondary" />
               </div>
               <div>
                 <h3 className="font-semibold text-foreground">Quick Ticket</h3>
                 <p className="text-sm text-muted-foreground">Create a new support ticket</p>
               </div>
-              <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+              <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground group-hover:text-secondary group-hover:translate-x-1 transition-all" />
             </CardContent>
           </Card>
         </motion.div>
@@ -169,14 +169,14 @@ export default function Dashboard() {
           <Link to="/kanban?role=DISHA Support Executive">
             <Card className="group cursor-pointer hover:shadow-elevation-2 transition-all">
               <CardContent className="p-6 flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-info-soft">
-                  <TrendingUp className="h-6 w-6 text-info" />
+                <div className="p-3 rounded-xl bg-secondary-soft">
+                  <TrendingUp className="h-6 w-6 text-secondary" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Technical Board</h3>
                   <p className="text-sm text-muted-foreground">DISHA Support tickets</p>
                 </div>
-                <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground group-hover:text-info group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground group-hover:text-secondary group-hover:translate-x-1 transition-all" />
               </CardContent>
             </Card>
           </Link>
