@@ -25,17 +25,12 @@ import {
   Pause,
   CheckCircle2,
   XCircle,
-  User,
-  Calendar,
-  MoreHorizontal,
-  ChevronDown,
-  Sparkles
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
-import { Card } from '../components/ui/card';
-import { ScrollArea } from '../components/ui/scroll-area';
 import {
   Select,
   SelectContent,
@@ -43,12 +38,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../components/ui/select';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '../components/ui/dropdown-menu';
 import { useTickets } from '../context/TicketContext';
 import KanbanColumn from '../components/kanban/KanbanColumn';
 import TicketCard from '../components/kanban/TicketCard';
@@ -172,55 +161,57 @@ export default function KanbanBoard() {
   };
 
   return (
-    <div className="h-[calc(100vh-5rem)] flex flex-col">
+    <div className="flex flex-col h-[calc(100vh-7rem)] min-h-0">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
-        <div className="flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="icon"
-            onClick={() => navigate('/')}
-            className="shrink-0"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-          <div>
-            <h1 className="text-2xl font-display font-bold text-foreground">
-              {roleFilter ? `${roleFilter} Board` : 'All Tickets'}
-            </h1>
-            <p className="text-muted-foreground text-sm">
-              {filteredTickets.length} ticket{filteredTickets.length !== 1 ? 's' : ''} across all stages
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input 
-              placeholder="Search tickets..." 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-48 pl-9 h-9 bg-background"
-            />
+      <div className="flex-shrink-0 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <Button 
+              variant="ghost" 
+              size="icon"
+              onClick={() => navigate('/')}
+              className="shrink-0"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl font-display font-bold text-foreground truncate">
+                {roleFilter ? `${roleFilter.replace(' Executive', '')} Board` : 'All Tickets'}
+              </h1>
+              <p className="text-muted-foreground text-sm">
+                {filteredTickets.length} ticket{filteredTickets.length !== 1 ? 's' : ''} across all stages
+              </p>
+            </div>
           </div>
 
-          <Select value={roleFilter || 'all'} onValueChange={handleRoleChange}>
-            <SelectTrigger className="w-[200px] h-9">
-              <Filter className="h-4 w-4 mr-2" />
-              <SelectValue placeholder="Filter by role" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Roles</SelectItem>
-              <SelectItem value="DISHA Support Executive">DISHA Support</SelectItem>
-              <SelectItem value="HR Support Executive">HR Support</SelectItem>
-            </SelectContent>
-          </Select>
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <div className="relative flex-1 sm:flex-initial">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+              <Input 
+                placeholder="Search..." 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full sm:w-40 lg:w-48 pl-9 h-9 bg-background"
+              />
+            </div>
+
+            <Select value={roleFilter || 'all'} onValueChange={handleRoleChange}>
+              <SelectTrigger className="w-[140px] sm:w-[180px] h-9">
+                <Filter className="h-4 w-4 mr-2 flex-shrink-0" />
+                <SelectValue placeholder="Filter" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Roles</SelectItem>
+                <SelectItem value="DISHA Support Executive">DISHA Support</SelectItem>
+                <SelectItem value="HR Support Executive">HR Support</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </div>
 
-      {/* Kanban Board */}
-      <div className="flex-1 overflow-hidden">
+      {/* Kanban Board Container */}
+      <div className="flex-1 min-h-0 -mx-4 sm:-mx-6 lg:-mx-8">
         <DndContext
           sensors={sensors}
           collisionDetection={closestCorners}
@@ -228,8 +219,18 @@ export default function KanbanBoard() {
           onDragEnd={handleDragEnd}
           onDragCancel={handleDragCancel}
         >
-          <div className="h-full overflow-x-auto pb-4">
-            <div className="flex gap-4 h-full min-w-max px-1">
+          {/* Scrollable container */}
+          <div 
+            className="h-full overflow-x-auto overflow-y-hidden px-4 sm:px-6 lg:px-8"
+            style={{
+              WebkitOverflowScrolling: 'touch',
+              scrollbarWidth: 'thin',
+            }}
+          >
+            <div 
+              className="inline-flex gap-3 sm:gap-4 h-full pb-4"
+              style={{ minWidth: 'max-content' }}
+            >
               {COLUMNS.map((column) => (
                 <KanbanColumn
                   key={column.id}
@@ -241,7 +242,7 @@ export default function KanbanBoard() {
             </div>
           </div>
 
-          <DragOverlay>
+          <DragOverlay dropAnimation={null}>
             {activeTicket ? (
               <TicketCard ticket={activeTicket} isDragging />
             ) : null}
