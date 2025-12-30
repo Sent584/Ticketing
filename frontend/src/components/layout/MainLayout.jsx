@@ -52,7 +52,7 @@ const secondaryNav = [
 export default function MainLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
-  const { currentUser, tickets } = useTickets();
+  const { currentUser, tickets, availableUsers, switchUser } = useTickets();
   
   const newTicketsCount = tickets.filter(t => t.status === 'New').length;
 
