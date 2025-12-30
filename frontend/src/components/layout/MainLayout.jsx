@@ -45,8 +45,8 @@ const navigation = [
 ];
 
 const secondaryNav = [
-  { name: 'Technical Board', href: '/kanban?role=DISHA Support Executive', icon: BarChart3 },
-  { name: 'HR Board', href: '/kanban?role=HR Support Executive', icon: Users },
+  { name: 'DISHA Board', href: '/kanban?role=DISHA Support Center', icon: BarChart3 },
+  { name: 'IITH Board', href: '/kanban?role=IITH Support Service Center', icon: Users },
 ];
 
 export default function MainLayout({ children }) {
