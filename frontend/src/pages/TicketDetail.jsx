@@ -20,7 +20,9 @@ import {
   EyeOff,
   ChevronDown,
   Edit2,
-  Paperclip
+  Paperclip,
+  Ban,
+  ShieldAlert
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
@@ -46,6 +48,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../components/ui/dropdown-menu';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '../components/ui/dialog';
+import {
+  Alert,
+  AlertDescription,
+} from '../components/ui/alert';
 import { toast } from 'sonner';
 import { useTickets } from '../context/TicketContext';
 import StatusChangeDialog from '../components/kanban/StatusChangeDialog';
@@ -56,6 +70,7 @@ const statusConfig = {
   'Hold': { icon: Pause, color: 'text-status-hold', bgLight: 'bg-kanban-hold', borderColor: 'border-status-hold' },
   'Resolved': { icon: CheckCircle2, color: 'text-status-resolved', bgLight: 'bg-kanban-resolved', borderColor: 'border-status-resolved' },
   'Closed': { icon: CheckCircle2, color: 'text-status-closed', bgLight: 'bg-kanban-closed', borderColor: 'border-status-closed' },
+  'Cancelled': { icon: Ban, color: 'text-muted-foreground', bgLight: 'bg-muted', borderColor: 'border-muted-foreground' },
   'Invalid': { icon: XCircle, color: 'text-status-invalid', bgLight: 'bg-kanban-invalid', borderColor: 'border-status-invalid' },
 };
 
@@ -67,6 +82,7 @@ const priorityColors = {
 };
 
 const STATUSES = ['New', 'In Progress', 'Hold', 'Resolved', 'Closed', 'Invalid'];
+const OWNER_ALLOWED_STATUS = 'Cancelled';
 
 export default function TicketDetail() {
   const navigate = useNavigate();
@@ -77,6 +93,7 @@ export default function TicketDetail() {
   const [isInternal, setIsInternal] = useState(false);
   const [activeTab, setActiveTab] = useState('details');
   const [statusChangeDialog, setStatusChangeDialog] = useState({ open: false, newStatus: '' });
+  const [cancelDialog, setCancelDialog] = useState({ open: false, remark: '' });
 
   const ticket = getTicketById(id);
 
@@ -90,6 +107,12 @@ export default function TicketDetail() {
       </div>
     );
   }
+
+  // Check if current user is the ticket owner (requester)
+  const isTicketOwner = ticket.requester.email === currentUser.email;
+  
+  // Check if ticket is in a final state (can't be changed)
+  const isFinalState = ['Closed', 'Cancelled', 'Invalid'].includes(ticket.status);
 
   const StatusIcon = statusConfig[ticket.status]?.icon || AlertCircle;
 
@@ -131,9 +154,19 @@ export default function TicketDetail() {
   };
 
   const openStatusDialog = (status) => {
-    if (status !== ticket.status) {
+    if (status !== ticket.status && !isTicketOwner) {
       setStatusChangeDialog({ open: true, newStatus: status });
     }
+  };
+
+  const handleCancelTicket = () => {
+    if (!cancelDialog.remark.trim()) {
+      toast.error('Please provide a reason for cancellation');
+      return;
+    }
+    updateTicketStatus(ticket.id, 'Cancelled', `Cancelled by requester: ${cancelDialog.remark}`);
+    setCancelDialog({ open: false, remark: '' });
+    toast.success('Ticket cancelled successfully');
   };
 
   return (
@@ -149,7 +182,7 @@ export default function TicketDetail() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 mb-2">
+          <div className="flex items-center gap-3 mb-2 flex-wrap">
             <Badge variant="secondary" className="font-mono text-sm">
               {ticket.id}
             </Badge>
@@ -162,12 +195,29 @@ export default function TicketDetail() {
             <Badge className={priorityColors[ticket.priority]}>
               {ticket.priority}
             </Badge>
+            {isTicketOwner && (
+              <Badge variant="outline" className="gap-1 text-secondary border-secondary">
+                <User className="h-3 w-3" />
+                Your Ticket
+              </Badge>
+            )}
           </div>
           <h1 className="text-2xl font-display font-bold text-foreground">
             {ticket.title}
           </h1>
         </div>
         <div className="flex items-center gap-2">
+          {/* Cancel button for ticket owner */}
+          {isTicketOwner && !isFinalState && (
+            <Button 
+              variant="outline" 
+              className="gap-2 text-destructive border-destructive/30 hover:bg-destructive/10"
+              onClick={() => setCancelDialog({ open: true, remark: '' })}
+            >
+              <Ban className="h-4 w-4" />
+              Cancel Ticket
+            </Button>
+          )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon">
@@ -183,11 +233,30 @@ export default function TicketDetail() {
                 <Paperclip className="mr-2 h-4 w-4" />
                 Add Attachment
               </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive">
-                <XCircle className="mr-2 h-4 w-4" />
-                Mark as Invalid
-              </DropdownMenuItem>
+              {isTicketOwner && !isFinalState && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem 
+                    className="text-destructive focus:text-destructive"
+                    onClick={() => setCancelDialog({ open: true, remark: '' })}
+                  >
+                    <Ban className="mr-2 h-4 w-4" />
+                    Cancel Ticket
+                  </DropdownMenuItem>
+                </>
+              )}
+              {!isTicketOwner && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem 
+                    className="text-destructive focus:text-destructive"
+                    onClick={() => openStatusDialog('Invalid')}
+                  >
+                    <XCircle className="mr-2 h-4 w-4" />
+                    Mark as Invalid
+                  </DropdownMenuItem>
+                </>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -196,58 +265,96 @@ export default function TicketDetail() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Status Bar */}
-          <Card className="border-0 shadow-card">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-4 overflow-x-auto pb-1">
-                {STATUSES.map((status, index) => {
-                  const config = statusConfig[status];
-                  const Icon = config.icon;
-                  const isCurrent = ticket.status === status;
-                  const isPast = STATUSES.indexOf(ticket.status) > index;
-                  
-                  return (
-                    <button
-                      key={status}
-                      onClick={() => openStatusDialog(status)}
-                      className={`
-                        flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium
-                        transition-all duration-200 whitespace-nowrap
-                        ${isCurrent 
-                          ? `${config.bgLight} ${config.color} ring-2 ring-offset-2 ring-offset-background ${config.borderColor.replace('border', 'ring')}` 
-                          : isPast 
-                            ? 'bg-muted/50 text-muted-foreground' 
-                            : 'hover:bg-muted text-muted-foreground hover:text-foreground'
-                        }
-                      `}
+          {/* Owner Notice */}
+          {isTicketOwner && !isFinalState && (
+            <Alert className="border-secondary/30 bg-secondary-soft/30">
+              <ShieldAlert className="h-4 w-4 text-secondary" />
+              <AlertDescription className="text-sm">
+                As the ticket owner, you can add comments and track progress. Only support executives can change the ticket status. 
+                You may <button className="font-medium underline text-secondary" onClick={() => setCancelDialog({ open: true, remark: '' })}>cancel this ticket</button> if no longer needed.
+              </AlertDescription>
+            </Alert>
+          )}
+
+          {/* Status Bar - Only show for non-owners */}
+          {!isTicketOwner && (
+            <Card className="border-0 shadow-card">
+              <CardContent className="p-4">
+                <div className="flex items-center gap-4 overflow-x-auto pb-1">
+                  {STATUSES.map((status, index) => {
+                    const config = statusConfig[status];
+                    const Icon = config.icon;
+                    const isCurrent = ticket.status === status;
+                    const isPast = STATUSES.indexOf(ticket.status) > index;
+                    
+                    return (
+                      <button
+                        key={status}
+                        onClick={() => openStatusDialog(status)}
+                        disabled={isFinalState}
+                        className={`
+                          flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium
+                          transition-all duration-200 whitespace-nowrap
+                          ${isFinalState ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
+                          ${isCurrent 
+                            ? `${config.bgLight} ${config.color} ring-2 ring-offset-2 ring-offset-background ${config.borderColor.replace('border', 'ring')}` 
+                            : isPast 
+                              ? 'bg-muted/50 text-muted-foreground' 
+                              : 'hover:bg-muted text-muted-foreground hover:text-foreground'
+                          }
+                        `}
+                      >
+                        <Icon className="h-4 w-4" />
+                        {status}
+                      </button>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Status Display for Owners - Read Only */}
+          {isTicketOwner && (
+            <Card className="border-0 shadow-card">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-muted-foreground">Current Status:</span>
+                    <Badge 
+                      variant="secondary" 
+                      className={`gap-1.5 text-sm py-1.5 px-3 ${statusConfig[ticket.status]?.bgLight} ${statusConfig[ticket.status]?.color}`}
                     >
-                      <Icon className="h-4 w-4" />
-                      {status}
-                    </button>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
+                      <StatusIcon className="h-4 w-4" />
+                      {ticket.status}
+                    </Badge>
+                  </div>
+                  <span className="text-xs text-muted-foreground">
+                    Updated {formatRelativeTime(ticket.updatedAt)}
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="w-full justify-start border-b border-border rounded-none h-auto p-0 bg-transparent">
               <TabsTrigger 
                 value="details" 
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-3"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary data-[state=active]:bg-transparent px-4 py-3"
               >
                 Details
               </TabsTrigger>
               <TabsTrigger 
                 value="activity" 
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-3"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary data-[state=active]:bg-transparent px-4 py-3"
               >
                 Activity ({ticket.timeline.length})
               </TabsTrigger>
               <TabsTrigger 
                 value="comments" 
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-3"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-secondary data-[state=active]:bg-transparent px-4 py-3"
               >
                 Comments ({ticket.comments.length})
               </TabsTrigger>
@@ -340,26 +447,32 @@ export default function TicketDetail() {
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <Textarea
-                      placeholder="Add a comment or internal note..."
+                      placeholder={isTicketOwner ? "Add a comment or question..." : "Add a comment or internal note..."}
                       value={newComment}
                       onChange={(e) => setNewComment(e.target.value)}
                       className="min-h-[100px] resize-none"
                     />
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Switch
-                          id="internal"
-                          checked={isInternal}
-                          onCheckedChange={setIsInternal}
-                        />
-                        <Label htmlFor="internal" className="text-sm text-muted-foreground flex items-center gap-1.5">
-                          {isInternal ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                          {isInternal ? 'Internal note (not visible to requester)' : 'Public reply'}
-                        </Label>
-                      </div>
+                      {!isTicketOwner ? (
+                        <div className="flex items-center gap-2">
+                          <Switch
+                            id="internal"
+                            checked={isInternal}
+                            onCheckedChange={setIsInternal}
+                          />
+                          <Label htmlFor="internal" className="text-sm text-muted-foreground flex items-center gap-1.5">
+                            {isInternal ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                            {isInternal ? 'Internal note (not visible to requester)' : 'Public reply'}
+                          </Label>
+                        </div>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">
+                          Your comment will be visible to the support team
+                        </span>
+                      )}
                       <Button onClick={handleAddComment} className="gap-2">
                         <Send className="h-4 w-4" />
-                        {isInternal ? 'Add Note' : 'Reply'}
+                        {isInternal && !isTicketOwner ? 'Add Note' : 'Reply'}
                       </Button>
                     </div>
                   </div>
@@ -380,7 +493,9 @@ export default function TicketDetail() {
                   ) : (
                     <ScrollArea className="h-[400px] pr-4">
                       <div className="space-y-4">
-                        {ticket.comments.map((comment, index) => (
+                        {ticket.comments
+                          .filter(comment => !isTicketOwner || !comment.isInternal) // Hide internal notes from owner
+                          .map((comment, index) => (
                           <motion.div
                             key={comment.id}
                             initial={{ opacity: 0, y: 10 }}
@@ -440,28 +555,43 @@ export default function TicketDetail() {
                 </div>
               </div>
 
-              <Select 
-                value={ticket.status} 
-                onValueChange={(status) => openStatusDialog(status)}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {STATUSES.map(status => {
-                    const config = statusConfig[status];
-                    const Icon = config.icon;
-                    return (
-                      <SelectItem key={status} value={status}>
-                        <div className="flex items-center gap-2">
-                          <Icon className={`h-4 w-4 ${config.color}`} />
-                          {status}
-                        </div>
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
+              {/* Status selector for support executives only */}
+              {!isTicketOwner && !isFinalState && (
+                <Select 
+                  value={ticket.status} 
+                  onValueChange={(status) => openStatusDialog(status)}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {STATUSES.map(status => {
+                      const config = statusConfig[status];
+                      const Icon = config.icon;
+                      return (
+                        <SelectItem key={status} value={status}>
+                          <div className="flex items-center gap-2">
+                            <Icon className={`h-4 w-4 ${config.color}`} />
+                            {status}
+                          </div>
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
+              )}
+
+              {/* Cancel button for owner in sidebar */}
+              {isTicketOwner && !isFinalState && (
+                <Button 
+                  variant="outline" 
+                  className="w-full gap-2 text-destructive border-destructive/30 hover:bg-destructive/10"
+                  onClick={() => setCancelDialog({ open: true, remark: '' })}
+                >
+                  <Ban className="h-4 w-4" />
+                  Cancel Ticket
+                </Button>
+              )}
             </CardContent>
           </Card>
 
@@ -528,7 +658,7 @@ export default function TicketDetail() {
         </div>
       </div>
 
-      {/* Status Change Dialog */}
+      {/* Status Change Dialog - for support executives */}
       <StatusChangeDialog
         open={statusChangeDialog.open}
         onOpenChange={(open) => !open && setStatusChangeDialog({ open: false, newStatus: '' })}
@@ -536,6 +666,60 @@ export default function TicketDetail() {
         newStatus={statusChangeDialog.newStatus}
         onConfirm={handleStatusChange}
       />
+
+      {/* Cancel Ticket Dialog - for ticket owner */}
+      <Dialog open={cancelDialog.open} onOpenChange={(open) => !open && setCancelDialog({ open: false, remark: '' })}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-display flex items-center gap-2">
+              <Ban className="h-5 w-5 text-destructive" />
+              Cancel Ticket
+            </DialogTitle>
+            <DialogDescription>
+              Are you sure you want to cancel this ticket? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            {/* Ticket Info */}
+            <div className="p-3 bg-muted/30 rounded-lg">
+              <p className="text-xs font-medium text-muted-foreground mb-1">TICKET</p>
+              <p className="font-mono text-sm text-secondary">{ticket.id}</p>
+              <p className="text-sm text-foreground mt-1 line-clamp-2">{ticket.title}</p>
+            </div>
+
+            {/* Remark Input */}
+            <div className="space-y-2">
+              <Label htmlFor="cancel-remark">Reason for Cancellation *</Label>
+              <Textarea
+                id="cancel-remark"
+                placeholder="Please explain why you are cancelling this ticket..."
+                value={cancelDialog.remark}
+                onChange={(e) => setCancelDialog(prev => ({ ...prev, remark: e.target.value }))}
+                className="min-h-[100px] resize-none"
+              />
+              <p className="text-xs text-muted-foreground">
+                This remark will be recorded in the ticket history.
+              </p>
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCancelDialog({ open: false, remark: '' })}>
+              Keep Ticket
+            </Button>
+            <Button 
+              variant="destructive"
+              onClick={handleCancelTicket}
+              disabled={!cancelDialog.remark.trim()}
+              className="gap-2"
+            >
+              <Ban className="h-4 w-4" />
+              Cancel Ticket
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
