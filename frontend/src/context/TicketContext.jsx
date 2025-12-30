@@ -547,21 +547,30 @@ export function TicketProvider({ children }) {
   const getMyTickets = useCallback(() => {
     return tickets.filter(ticket => 
       ticket.requester.email === currentUser.email || 
-      ticket.assignedRole === currentUser.role
+      (currentUser.isSupport && ticket.assignedRole === currentUser.role)
     );
   }, [tickets, currentUser]);
+
+  const switchUser = useCallback((userId) => {
+    const user = AVAILABLE_USERS.find(u => u.id === userId);
+    if (user) {
+      setCurrentUser(user);
+    }
+  }, []);
 
   return (
     <TicketContext.Provider value={{
       tickets,
       currentUser,
+      availableUsers: AVAILABLE_USERS,
       createTicket,
       updateTicketStatus,
       addComment,
       getTicketById,
       getTicketsByRole,
       getTicketsByStatus,
-      getMyTickets
+      getMyTickets,
+      switchUser
     }}>
       {children}
     </TicketContext.Provider>
