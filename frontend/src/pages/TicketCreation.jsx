@@ -129,33 +129,40 @@ export default function TicketCreation() {
 
   const analyzeContent = (content) => {
     const lowerContent = content.toLowerCase();
-    let bestMatch = { type: 'Query', category: 'Functional', score: 0 };
+    let bestMatch = { type: 'Query', category: 'Functional', score: 0, matchedKeywords: [] };
     
     // Type and Category classification
     for (const rule of classificationRules) {
-      const matchCount = rule.keywords.filter(keyword => 
+      const matchedKeywords = rule.keywords.filter(keyword => 
         lowerContent.includes(keyword)
-      ).length;
+      );
       
-      if (matchCount > bestMatch.score) {
-        bestMatch = { type: rule.type, category: rule.category, score: matchCount };
+      if (matchedKeywords.length > bestMatch.score) {
+        bestMatch = { 
+          type: rule.type, 
+          category: rule.category, 
+          score: matchedKeywords.length,
+          matchedKeywords 
+        };
       }
     }
     
     // Emotional analysis
     let detectedEmotion = emotionRules[emotionRules.length - 1]; // Default to Neutral
     let emotionScore = 0;
+    let emotionKeywords = [];
     
     for (const rule of emotionRules) {
       if (rule.keywords.length === 0) continue;
       
-      const matchCount = rule.keywords.filter(keyword => 
+      const matchedKeywords = rule.keywords.filter(keyword => 
         lowerContent.includes(keyword)
-      ).length;
+      );
       
-      if (matchCount > emotionScore) {
-        emotionScore = matchCount;
+      if (matchedKeywords.length > emotionScore) {
+        emotionScore = matchedKeywords.length;
         detectedEmotion = rule;
+        emotionKeywords = matchedKeywords;
       }
     }
     
@@ -168,6 +175,19 @@ export default function TicketCreation() {
     const assignedRole = bestMatch.category === 'Technical' 
       ? 'DISHA Support Executive' 
       : 'HR Support Executive';
+    
+    // Build explanation
+    const explanation = {
+      typeReason: bestMatch.matchedKeywords.length > 0 
+        ? `Detected keywords: "${bestMatch.matchedKeywords.slice(0, 3).join('", "')}"${bestMatch.matchedKeywords.length > 3 ? '...' : ''}`
+        : 'Default classification based on content analysis',
+      emotionReason: emotionKeywords.length > 0
+        ? `Detected: "${emotionKeywords.slice(0, 3).join('", "')}"${emotionKeywords.length > 3 ? '...' : ''}`
+        : 'No strong emotional indicators found',
+      priorityReason: detectedEmotion.priorityBoost > 0
+        ? `Elevated due to ${detectedEmotion.emotion.toLowerCase()} sentiment`
+        : `Standard priority for ${bestMatch.type.toLowerCase()}`
+    };
     
     return {
       type: bestMatch.type,
