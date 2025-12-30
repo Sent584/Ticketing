@@ -39,7 +39,8 @@ module.exports = {
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))'
+          foreground: 'hsl(var(--secondary-foreground))',
+          soft: 'hsl(var(--secondary-soft))',
         },
         muted: {
           DEFAULT: 'hsl(var(--muted))',
@@ -73,6 +74,12 @@ module.exports = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        sidebar: {
+          DEFAULT: 'hsl(var(--sidebar))',
+          foreground: 'hsl(var(--sidebar-foreground))',
+          muted: 'hsl(var(--sidebar-muted))',
+          accent: 'hsl(var(--sidebar-accent))',
+        },
         kanban: {
           new: 'hsl(var(--kanban-new))',
           progress: 'hsl(var(--kanban-progress))',
