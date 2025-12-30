@@ -281,7 +281,7 @@ export default function TicketCreation() {
                       <div>
                         <CardTitle className="text-lg font-display">Describe Your Issue or Query</CardTitle>
                         <CardDescription>
-                          Our AI will automatically analyze and classify your request
+                          DISHA AI will analyze and classify your request
                         </CardDescription>
                       </div>
                     </div>
