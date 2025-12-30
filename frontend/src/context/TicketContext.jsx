@@ -344,6 +344,63 @@ const INITIAL_TICKETS = [
         details: 'Changed from Resolved to Closed - Requester confirmed resolution'
       }
     ]
+  },
+  {
+    id: 'TKT-007',
+    title: 'VPN connection dropping frequently',
+    description: 'My VPN connection keeps dropping every 10-15 minutes. This is affecting my ability to work remotely. I have tried reconnecting multiple times but the issue persists.',
+    type: 'Issue',
+    category: 'Technical',
+    status: 'In Progress',
+    priority: 'High',
+    assignedRole: 'DISHA Support Executive',
+    requester: {
+      name: 'Rahul Singh',
+      department: 'IT Support',
+      email: 'rahul@iith.ac.in'
+    },
+    createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+    updatedAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    attachments: [],
+    comments: [
+      {
+        id: 'c1',
+        user: 'Vikram Patel (Network Team)',
+        message: 'We are investigating the VPN server logs. Will update you shortly.',
+        timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+        isInternal: false
+      },
+      {
+        id: 'c2',
+        user: 'Vikram Patel (Network Team)',
+        message: 'Found some timeout issues in the VPN config. Testing fix now.',
+        timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+        isInternal: true
+      }
+    ],
+    timeline: [
+      {
+        id: '1',
+        action: 'Ticket Created',
+        user: 'Rahul Singh',
+        timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+        details: 'Ticket submitted through DISHA Portal'
+      },
+      {
+        id: '2',
+        action: 'Auto-Assigned',
+        user: 'System',
+        timestamp: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
+        details: 'Assigned to DISHA Support Executive based on AI classification'
+      },
+      {
+        id: '3',
+        action: 'Status Changed',
+        user: 'Vikram Patel',
+        timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+        details: 'Changed from New to In Progress'
+      }
+    ]
   }
 ];
 
