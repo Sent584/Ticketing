@@ -514,7 +514,7 @@ export default function TicketCreation() {
                         </Badge>
                       </div>
 
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                         <div className="p-3 bg-background rounded-lg">
                           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Type</p>
                           <Badge variant="outline" className="gap-1.5 text-sm py-1">
@@ -534,12 +534,23 @@ export default function TicketCreation() {
                           </Badge>
                         </div>
                         <div className="p-3 bg-background rounded-lg">
+                          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Sentiment</p>
+                          <Badge variant="outline" className={`gap-1.5 text-sm py-1 ${classification.emotion?.color}`}>
+                            <span>{classification.emotion?.emoji}</span>
+                            {classification.emotion?.name}
+                          </Badge>
+                        </div>
+                        <div className="p-3 bg-background rounded-lg">
                           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Priority</p>
                           <Badge 
                             className={`text-sm py-1 ${
-                              classification.priority === 'High' 
-                                ? 'bg-warning text-warning-foreground' 
-                                : 'bg-info text-info-foreground'
+                              classification.priority === 'Critical'
+                                ? 'bg-destructive text-destructive-foreground'
+                                : classification.priority === 'High' 
+                                  ? 'bg-warning text-warning-foreground' 
+                                  : classification.priority === 'Medium'
+                                    ? 'bg-info text-info-foreground'
+                                    : 'bg-muted text-muted-foreground'
                             }`}
                           >
                             {classification.priority}
