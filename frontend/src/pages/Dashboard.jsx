@@ -14,7 +14,8 @@ import {
   Users,
   Zap,
   Filter,
-  MoreHorizontal
+  MoreHorizontal,
+  Ban
 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
@@ -43,6 +44,7 @@ const statusConfig = {
   'Hold': { icon: Pause, color: 'bg-status-hold', textColor: 'text-status-hold', bgLight: 'bg-kanban-hold' },
   'Resolved': { icon: CheckCircle2, color: 'bg-status-resolved', textColor: 'text-status-resolved', bgLight: 'bg-kanban-resolved' },
   'Closed': { icon: CheckCircle2, color: 'bg-status-closed', textColor: 'text-status-closed', bgLight: 'bg-kanban-closed' },
+  'Cancelled': { icon: Ban, color: 'bg-muted', textColor: 'text-muted-foreground', bgLight: 'bg-muted' },
   'Invalid': { icon: XCircle, color: 'bg-status-invalid', textColor: 'text-status-invalid', bgLight: 'bg-kanban-invalid' },
 };
 
