@@ -448,7 +448,8 @@ export default function TicketCreation() {
                           <p className="font-medium text-foreground mb-1">DISHA AI Classification</p>
                           <p className="text-muted-foreground">
                             Once you click &quot;Analyze,&quot; DISHA AI will identify whether this is an Issue or Query, 
-                            classify it as Technical or Functional, and route it to the appropriate support team.
+                            classify it as Technical or Functional, detect the emotional tone of your message, 
+                            and prioritize accordingly.
                           </p>
                         </div>
                       </div>
