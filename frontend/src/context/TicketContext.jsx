@@ -417,7 +417,7 @@ const AVAILABLE_USERS = [
     id: 'support-exec',
     name: 'Rahul Singh',
     email: 'rahul@iith.ac.in',
-    role: 'DISHA Support Executive',
+    role: 'DISHA Support Center',
     department: 'IT Support',
     isSupport: true
   },
@@ -425,7 +425,7 @@ const AVAILABLE_USERS = [
     id: 'hr-support',
     name: 'Priya Verma',
     email: 'priya@iith.ac.in',
-    role: 'HR Support Executive',
+    role: 'IITH Support Service Center',
     department: 'Human Resources',
     isSupport: true
   },
