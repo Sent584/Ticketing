@@ -96,11 +96,6 @@ export default function TicketCard({ ticket, onClick, isDragging }) {
               {ticket.category === 'Technical' ? '⚙️' : '🧩'}
               {ticket.category}
             </Badge>
-            {ticket.department && (
-              <Badge variant="outline" className="h-5 text-[10px] px-1.5 gap-0.5 text-secondary border-secondary/30">
-                🏛️ {ticket.department}
-              </Badge>
-            )}
           </div>
 
           {/* Footer */}
