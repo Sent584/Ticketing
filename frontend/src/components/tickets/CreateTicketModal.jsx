@@ -182,7 +182,7 @@ export default function CreateTicketModal({ open, onOpenChange }) {
               <DialogHeader className="pb-4">
                 <DialogTitle className="text-xl font-display">Raise a Support Ticket</DialogTitle>
                 <DialogDescription>
-                  Describe your issue or query in detail. Our AI will automatically classify and route it.
+                  Describe your issue or query in detail. DISHA AI will analyze and classify your request.
                 </DialogDescription>
               </DialogHeader>
 
