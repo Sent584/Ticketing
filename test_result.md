@@ -101,3 +101,130 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  Design and generate two tightly-integrated, enterprise-ready UI screens for an Intelligent Ticketing & Support Management Module.
+  Key features: AI-based ticket classification, department categorization, role-based access control, user switching between Support Executive and Staff roles.
+  Recent additions: 
+  1. User switcher to toggle between Support Executive and Staff roles
+  2. Department categorization (Academics, Hostel, Mess, Guesthouse, Examination, Finance, Fees, Student Services, Sports, Hospital, Maintenance, General)
+  3. Routing: Technical tickets → DISHA Support Center, Non-Technical → IITH Support Service Center
+
+frontend:
+  - task: "User Switcher Implementation"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/context/TicketContext.jsx, /app/frontend/src/components/layout/MainLayout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "User switcher dropdown implemented in MainLayout.jsx sidebar. Users can switch between Support Executive (Rahul Singh, Priya Verma) and Staff (Dr. Rajesh Kumar, Prof. Anita Sharma, Amit Patel) roles. Welcome message updates on user switch."
+
+  - task: "Department/Function Categorization"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/TicketCreation.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added departmentRules array with 12 department categories (Academics, Hostel, Mess, Guesthouse, Examination, Finance, Fees, Student Services, Sports, Hospital, Maintenance, General). Keywords map to departments. Department shown in classification results."
+
+  - task: "Support Center Routing"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/TicketCreation.jsx, /app/frontend/src/context/TicketContext.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Technical tickets route to DISHA Support Center, Non-Technical/Functional tickets route to IITH Support Service Center. Updated AVAILABLE_USERS roles and INITIAL_TICKETS assignedRole values."
+
+  - task: "Department Display on Ticket Cards"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/components/kanban/TicketCard.jsx, /app/frontend/src/pages/TicketDetail.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Added department badge display on Kanban ticket cards and ticket detail page header. Shows building emoji with department name."
+
+  - task: "Classification Explanation Tooltip"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/TicketCreation.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Updated tooltip to include departmentReason explaining how department was classified."
+
+  - task: "Role-Based Access Control"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/TicketDetail.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Ticket owners (Staff) can only view and cancel their tickets. Support executives have full status change capabilities."
+
+  - task: "Dashboard Quick Access Links"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/pages/Dashboard.jsx, /app/frontend/src/components/layout/MainLayout.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Updated sidebar and dashboard quick access cards to show DISHA Board and IITH Board instead of Technical Board and HR Board."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "User Switcher Implementation"
+    - "Department/Function Categorization"
+    - "Support Center Routing"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: |
+      Implemented 2 major features:
+      1. User Switcher: Dropdown in sidebar allows switching between 5 users (2 Support, 3 Staff). Tests should verify:
+         - Dropdown opens from user profile section
+         - Click on different user updates currentUser context
+         - Welcome message updates with new user's first name
+         - Role badge updates (Support Executive vs Staff Member)
+      
+      2. Department Categorization: AI now classifies tickets into 12 departments based on keywords. Tests should verify:
+         - Hostel-related text → Hostel department
+         - Fee-related text → Fees department
+         - Technical issues → DISHA Support Center
+         - Non-technical queries → IITH Support Service Center
+         - Department badge appears on Kanban cards and ticket detail
+      
+      Test the ticket creation flow with different text inputs to verify classification.
