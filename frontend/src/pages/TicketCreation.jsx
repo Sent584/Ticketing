@@ -199,6 +199,25 @@ export default function TicketCreation() {
       }
     }
     
+    // Department/Function classification
+    let detectedDepartment = { department: 'General', score: 0, matchedKeywords: [] };
+    
+    for (const rule of departmentRules) {
+      if (rule.keywords.length === 0) continue;
+      
+      const matchedKeywords = rule.keywords.filter(keyword => 
+        lowerContent.includes(keyword)
+      );
+      
+      if (matchedKeywords.length > detectedDepartment.score) {
+        detectedDepartment = {
+          department: rule.department,
+          score: matchedKeywords.length,
+          matchedKeywords
+        };
+      }
+    }
+    
     // Emotional analysis
     let detectedEmotion = emotionRules[emotionRules.length - 1]; // Default to Neutral
     let emotionScore = 0;
@@ -224,15 +243,19 @@ export default function TicketCreation() {
     // Boost priority based on emotion
     let finalPriorityIndex = Math.min(basePriorityIndex + detectedEmotion.priorityBoost, 3);
     
-    const assignedRole = bestMatch.category === 'Technical' 
-      ? 'DISHA Support Executive' 
-      : 'HR Support Executive';
+    // Routing: Technical → DISHA Support Center, Non-Technical → IITH Support Service Center
+    const supportCenter = bestMatch.category === 'Technical' 
+      ? 'DISHA Support Center' 
+      : 'IITH Support Service Center';
     
     // Build explanation
     const explanation = {
       typeReason: bestMatch.matchedKeywords.length > 0 
         ? `Detected keywords: "${bestMatch.matchedKeywords.slice(0, 3).join('", "')}"${bestMatch.matchedKeywords.length > 3 ? '...' : ''}`
         : 'Default classification based on content analysis',
+      departmentReason: detectedDepartment.matchedKeywords.length > 0
+        ? `Detected: "${detectedDepartment.matchedKeywords.slice(0, 3).join('", "')}"${detectedDepartment.matchedKeywords.length > 3 ? '...' : ''}`
+        : 'Assigned to General department',
       emotionReason: emotionKeywords.length > 0
         ? `Detected: "${emotionKeywords.slice(0, 3).join('", "')}"${emotionKeywords.length > 3 ? '...' : ''}`
         : 'No strong emotional indicators found',
@@ -244,14 +267,15 @@ export default function TicketCreation() {
     return {
       type: bestMatch.type,
       category: bestMatch.category,
-      assignedRole,
+      department: detectedDepartment.department,
+      assignedRole: supportCenter,
       priority: priorityLevels[finalPriorityIndex],
       emotion: {
         name: detectedEmotion.emotion,
         emoji: detectedEmotion.emoji,
         color: detectedEmotion.color
       },
-      confidence: Math.min(95, 70 + bestMatch.score * 5 + emotionScore * 3),
+      confidence: Math.min(95, 70 + bestMatch.score * 5 + detectedDepartment.score * 3 + emotionScore * 3),
       explanation
     };
   };
