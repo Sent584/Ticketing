@@ -192,11 +192,14 @@ frontend:
     file: "/app/frontend/src/pages/TicketDetail.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Ticket owners (Staff) can only view and cancel their tickets. Support executives have full status change capabilities."
+      - working: true
+        agent: "testing"
+        comment: "✅ VERIFIED: Role-based access control properly implemented. isTicketOwner check (ticket.requester.email === currentUser.email), 'Your Ticket' badge for owners, 'Cancel Ticket' button only for owners, status change controls only for support executives (!isTicketOwner). All access controls working correctly."
 
   - task: "Dashboard Quick Access Links"
     implemented: true
