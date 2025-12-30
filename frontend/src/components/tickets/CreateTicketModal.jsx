@@ -11,7 +11,8 @@ import {
   HelpCircle,
   ArrowRight,
   FileText,
-  Trash2
+  Trash2,
+  Info
 } from 'lucide-react';
 import {
   Dialog,
@@ -26,6 +27,12 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Badge } from '../ui/badge';
 import { Card, CardContent } from '../ui/card';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '../ui/tooltip';
 import { toast } from 'sonner';
 import { useTickets } from '../../context/TicketContext';
 
