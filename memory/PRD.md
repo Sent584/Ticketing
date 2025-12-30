@@ -3,6 +3,12 @@
 ## Overview
 An enterprise-ready Intelligent Ticketing System for DISHA (Digital Intelligence System for IITH Advancement). The system features AI-assisted ticket classification, role-based assignment, Kanban-driven resolution, and complete auditability.
 
+## Design System
+- **Primary Color**: Dark Navy (#293650) - IITH style
+- **Secondary/Accent Color**: Purple (#AA8CFF) - IITH Logo accent
+- **Sidebar**: Dark navy with purple icon highlights
+- **Clean, minimal Google-style UI
+
 ## Features
 
 ### Screen 1: Intelligent Ticket Creation & Tracking
@@ -35,12 +41,6 @@ An enterprise-ready Intelligent Ticketing System for DISHA (Digital Intelligence
 
 ## Mock Data
 The application uses mock data for demonstration purposes. No backend API integration - all data is stored in React Context.
-
-## Design System
-- Professional blue primary color (#2563EB)
-- Google-like minimal UI
-- Semantic status colors for different ticket states
-- Responsive design (mobile-first)
 
 ## Routes
 - `/` - Dashboard with stats and recent tickets
